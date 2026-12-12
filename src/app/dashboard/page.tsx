@@ -31,6 +31,7 @@ export default function DashboardPage() {
   const [user, setUser] = useState<DemoUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [isSupabaseSession, setIsSupabaseSession] = useState(false);
+  const [hasPaidPackage, setHasPaidPackage] = useState(false);
   const [remoteTryouts, setRemoteTryouts] = useState<RemoteTryout[]>([]);
 
   useEffect(() => {
@@ -47,12 +48,29 @@ export default function DashboardPage() {
           data: { user: sbUser },
         } = await supabase.auth.getUser();
         if (sbUser) {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("nama, role, anon_code")
-            .eq("id", sbUser.id)
-            .maybeSingle();
+          const [{ data: profile }, { data: enrollment }] = await Promise.all([
+            supabase
+              .from("profiles")
+              .select("nama, role, anon_code")
+              .eq("id", sbUser.id)
+              .maybeSingle(),
+            supabase
+              .from("enrollments")
+              .select("status, berakhir, packages(nama)")
+              .eq("user_id", sbUser.id)
+              .eq("status", "aktif")
+              .gt("berakhir", new Date().toISOString())
+              .order("berakhir", { ascending: false })
+              .limit(1)
+              .maybeSingle(),
+          ]);
 
+          const pkgData = enrollment?.packages as unknown as { nama?: string } | null;
+          const activePkgName = pkgData?.nama;
+          const isAdmin = profile?.role === "admin";
+          const isPaid = Boolean(activePkgName) || isAdmin;
+
+          setHasPaidPackage(isPaid);
           setIsSupabaseSession(true);
           setUser({
             nama:
@@ -61,8 +79,12 @@ export default function DashboardPage() {
               sbUser.email?.split("@")[0] ||
               "Peserta",
             email: sbUser.email || "",
-            role: profile?.role === "admin" ? "admin" : "peserta",
-            paket: profile?.role === "admin" ? "Akses Penuh (Admin)" : "Akun Gratis",
+            role: isAdmin ? "admin" : "peserta",
+            paket: activePkgName
+              ? `${activePkgName} (Aktif)`
+              : isAdmin
+                ? "Akses Penuh (Admin)"
+                : "Akun Gratis",
             anonCode: profile?.anon_code || "Peserta #KFD",
           });
           setLoading(false);
@@ -104,12 +126,21 @@ export default function DashboardPage() {
             </p>
           </div>
           {user ? (
-            <Link
-              href="/paket?pilih=kelas-intensif"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#0B1F3A] transition-[transform,background-color] duration-150 hover:bg-emerald-400 active:scale-[0.98]"
-            >
-              Upgrade ke Kelas Intensif
-            </Link>
+            hasPaidPackage ? (
+              <Link
+                href="/materi"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#0B1F3A] transition-[transform,background-color] duration-150 hover:bg-emerald-400 active:scale-[0.98]"
+              >
+                Buka Materi &amp; Rekaman
+              </Link>
+            ) : (
+              <Link
+                href="/paket?pilih=kelas-intensif"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#0B1F3A] transition-[transform,background-color] duration-150 hover:bg-emerald-400 active:scale-[0.98]"
+              >
+                Upgrade ke Kelas Intensif
+              </Link>
+            )
           ) : (
             <Link
               href="/login"
@@ -147,16 +178,22 @@ export default function DashboardPage() {
           </Link>
 
           <Link
-            href="/paket?pilih=bank-soal-to"
+            href={hasPaidPackage ? "/materi" : "/paket?pilih=bank-soal-to"}
             className="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors duration-150 hover:border-[#0B1F3A]"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
                 <Trophy className="h-5 w-5" aria-hidden="true" />
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                <Lock className="h-3 w-3" aria-hidden="true" /> Paket Berbayar
-              </span>
+              {hasPaidPackage ? (
+                <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  TERBUKA
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                  <Lock className="h-3 w-3" aria-hidden="true" /> Paket Berbayar
+                </span>
+              )}
             </div>
             <h2 className="mt-4 text-base font-bold text-[#0B1F3A]">
               Full Try Out CBT #1 &amp; #2
@@ -165,7 +202,7 @@ export default function DashboardPage() {
               100 soal pilihan ganda · 180 menit · Simulasi CAT 1:1 ujian resmi BPPK
             </p>
             <span className="mt-3 inline-block text-xs font-bold text-[#0B1F3A] group-hover:underline">
-              Aktifkan paket untuk membuka
+              {hasPaidPackage ? "Akses terbuka untuk paket Anda" : "Aktifkan paket untuk membuka"}
             </span>
           </Link>
 
@@ -267,13 +304,24 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 self-end sm:self-center">
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600">
-                    <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Rekaman &amp;
-                    PDF
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
-                    <Lock className="h-3 w-3" aria-hidden="true" /> Terkunci
-                  </span>
+                  {hasPaidPackage ? (
+                    <Link
+                      href="/materi"
+                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-200"
+                    >
+                      <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Buka Materi
+                    </Link>
+                  ) : (
+                    <>
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600">
+                        <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Rekaman &amp;
+                        PDF
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        <Lock className="h-3 w-3" aria-hidden="true" /> Terkunci
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
