@@ -160,7 +160,7 @@ export default function AdminPage() {
         supabase
           .from("payments")
           .select(
-            "id, user_id, package_id, nominal, bukti_url, catatan, status, created_at, profiles!payments_user_id_fkey(nama), packages(nama, durasi_hari)"
+            "id, user_id, package_id, nominal, bukti_url, catatan, status, created_at, packages(nama, durasi_hari)"
           )
           .order("created_at", { ascending: false }),
         supabase
@@ -178,7 +178,9 @@ export default function AdminPage() {
       setQuestions(questionsRes.data as unknown as QuestionDbRow[]);
     }
     if (tryoutsRes.data) setTryouts(tryoutsRes.data);
-    if (paymentsRes.data) {
+    if (paymentsRes.error) {
+      setNotice({ type: "err", text: `Error memuat pembayaran: ${paymentsRes.error.message}` });
+    } else if (paymentsRes.data) {
       setPayments(paymentsRes.data as unknown as PaymentDbRow[]);
     }
     if (sessionsRes.data) {
