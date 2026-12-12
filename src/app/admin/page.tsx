@@ -160,7 +160,7 @@ export default function AdminPage() {
         supabase
           .from("payments")
           .select(
-            "id, user_id, package_id, nominal, bukti_url, catatan, status, created_at, profiles(nama), packages(nama, durasi_hari)"
+            "id, user_id, package_id, nominal, bukti_url, catatan, status, created_at, profiles!payments_user_id_fkey(nama), packages(nama, durasi_hari)"
           )
           .order("created_at", { ascending: false }),
         supabase
