@@ -122,6 +122,8 @@ export default function AdminPage() {
   const [matJudul, setMatJudul] = useState("");
   const [matTipe, setMatTipe] = useState<"video" | "pdf">("video");
   const [matUrl, setMatUrl] = useState("");
+  const [matFile, setMatFile] = useState<File | null>(null);
+  const [matUploading, setMatUploading] = useState(false);
   const [matFree, setMatFree] = useState(false);
 
   // CSV Import State
@@ -432,13 +434,48 @@ export default function AdminPage() {
   async function handleCreateMaterial(e: React.FormEvent) {
     e.preventDefault();
     const supabase = createSupabaseBrowserClient();
-    if (!supabase || !matSessionId || !matJudul.trim() || !matUrl.trim()) return;
+    if (!supabase || !matSessionId || !matJudul.trim()) return;
+
+    let finalUrl = matUrl.trim();
+
+    if (matTipe === "pdf" && matFile) {
+      setMatUploading(true);
+      setNotice(null);
+      const safeName = matFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = `${matSessionId}/${Date.now()}_${safeName}`;
+      const { error: uploadErr } = await supabase.storage
+        .from("materi-pdf")
+        .upload(filePath, matFile, { upsert: true });
+
+      if (uploadErr) {
+        setMatUploading(false);
+        setNotice({
+          type: "err",
+          text: `Gagal upload PDF: ${uploadErr.message}. Pastikan bucket "materi-pdf" sudah dibuat di Supabase.`,
+        });
+        return;
+      }
+
+      const { data: pubData } = supabase.storage
+        .from("materi-pdf")
+        .getPublicUrl(filePath);
+      finalUrl = pubData.publicUrl;
+      setMatUploading(false);
+    }
+
+    if (!finalUrl) {
+      setNotice({
+        type: "err",
+        text: "Silakan upload file PDF atau masukkan URL materi terlebih dahulu.",
+      });
+      return;
+    }
 
     const { error } = await supabase.from("materials").insert({
       session_id: matSessionId,
       judul: matJudul.trim(),
       tipe: matTipe,
-      url: matUrl.trim(),
+      url: finalUrl,
       is_free: matFree,
     });
 
@@ -447,8 +484,9 @@ export default function AdminPage() {
     } else {
       setMatJudul("");
       setMatUrl("");
+      setMatFile(null);
       setMatFree(false);
-      setNotice({ type: "ok", text: "Materi pembelajaran berhasil ditambahkan!" });
+      setNotice({ type: "ok", text: "Materi pembelajaran berhasil disimpan!" });
       loadAllData();
     }
   }
@@ -1075,19 +1113,47 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                         </select>
                       </div>
                     </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700">
-                        URL Video YouTube Unlisted / Link Google Drive PDF
-                      </label>
-                      <input
-                        type="url"
-                        required
-                        value={matUrl}
-                        onChange={(e) => setMatUrl(e.target.value)}
-                        placeholder="https://youtu.be/... atau https://drive.google.com/..."
-                        className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
-                      />
-                    </div>
+                    {matTipe === "pdf" ? (
+                      <div className="space-y-2.5">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700">
+                            Upload File PDF Langsung (Maks. 20 MB)
+                          </label>
+                          <input
+                            type="file"
+                            accept=".pdf,application/pdf"
+                            onChange={(e) => setMatFile(e.target.files?.[0] ?? null)}
+                            className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0B1F3A] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-600">
+                            Atau tempel link PDF eksternal (opsional jika sudah upload)
+                          </label>
+                          <input
+                            type="url"
+                            value={matUrl}
+                            onChange={(e) => setMatUrl(e.target.value)}
+                            placeholder="https://..."
+                            className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          URL Video YouTube Unlisted
+                        </label>
+                        <input
+                          type="url"
+                          required
+                          value={matUrl}
+                          onChange={(e) => setMatUrl(e.target.value)}
+                          placeholder="https://youtu.be/..."
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                        />
+                      </div>
+                    )}
                     <label className="flex items-center gap-2 text-xs text-slate-700">
                       <input
                         type="checkbox"
@@ -1098,10 +1164,11 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                     </label>
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white hover:bg-emerald-800"
+                      disabled={matUploading}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
-                      Simpan Materi
+                      {matUploading ? "Mengunggah PDF..." : "Simpan Materi"}
                     </button>
                   </form>
                 </div>
