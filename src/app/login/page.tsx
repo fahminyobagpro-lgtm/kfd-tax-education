@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { GraduationCap, Mail, Lock, User, KeyRound, ShieldCheck } from "lucide-react";
+import { GraduationCap, Mail, Lock, User } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
-import { DEMO_ACCOUNTS, setDemoUser } from "@/lib/demoAuth";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,13 +15,6 @@ export default function LoginPage() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  function loginAsDemo(accountEmail: string) {
-    const acc = DEMO_ACCOUNTS[accountEmail];
-    if (!acc) return;
-    setDemoUser(acc.user);
-    router.push("/dashboard");
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -31,30 +23,8 @@ export default function LoginPage() {
     const supabase = createSupabaseBrowserClient();
 
     if (!supabase) {
-      const normalizedEmail = email.trim().toLowerCase();
-      if (mode === "register") {
-        setDemoUser({
-          nama: nama.trim() || normalizedEmail.split("@")[0],
-          email: normalizedEmail,
-          role: "peserta",
-          paket: "Akun Gratis (Mode Tes)",
-          anonCode: "Peserta #A7F3",
-        });
-        router.push("/dashboard");
-        return;
-      }
-
-      const found = DEMO_ACCOUNTS[normalizedEmail];
-      if (found && found.password === password) {
-        setDemoUser(found.user);
-        router.push("/dashboard");
-        return;
-      }
-
       setLoading(false);
-      setStatusMsg(
-        "Email atau password tes tidak cocok. Gunakan peserta@kfdtax.id / demo123 atau klik tombol Masuk Cepat di bawah."
-      );
+      setStatusMsg("Layanan autentikasi belum terkonfigurasi.");
       return;
     }
 
@@ -66,7 +36,7 @@ export default function LoginPage() {
           options: { data: { full_name: nama } },
         });
         if (error) throw error;
-        setStatusMsg("Pendaftaran berhasil! Silakan cek email Anda atau langsung masuk.");
+        router.push("/dashboard");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -82,7 +52,7 @@ export default function LoginPage() {
   async function handleGoogleLogin() {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      loginAsDemo("peserta@kfdtax.id");
+      setStatusMsg("Layanan autentikasi belum terkonfigurasi.");
       return;
     }
     await supabase.auth.signInWithOAuth({
@@ -261,38 +231,6 @@ export default function LoginPage() {
             {statusMsg}
           </div>
         )}
-
-        {/* BOX AKUN TES LOKAL */}
-        <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-950">
-            <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-            Akun Tes (Mode Demo Lokal)
-          </p>
-          <p className="mt-1 text-xs text-emerald-900">
-            Peserta: <code className="font-mono font-bold">peserta@kfdtax.id</code> /{" "}
-            <code className="font-mono font-bold">demo123</code>
-            <br />
-            Admin: <code className="font-mono font-bold">admin@kfdtax.id</code> /{" "}
-            <code className="font-mono font-bold">admin123</code>
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => loginAsDemo("peserta@kfdtax.id")}
-              className="min-h-[44px] rounded-lg bg-emerald-700 px-2 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-emerald-800 active:scale-[0.98]"
-            >
-              1-Klik: Peserta Tes
-            </button>
-            <button
-              type="button"
-              onClick={() => loginAsDemo("admin@kfdtax.id")}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-emerald-700 bg-white px-2 py-2 text-xs font-bold text-emerald-900 transition-colors duration-150 hover:bg-emerald-50 active:scale-[0.98]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              1-Klik: Admin Tes
-            </button>
-          </div>
-        </div>
       </div>
     </main>
   );
