@@ -104,15 +104,23 @@ export default function BankSoalPage() {
               Pilih opsi jawaban untuk melihat kunci, pembahasan, dan dasar hukum publiknya.
             </p>
           </div>
-          {!hasPaidAccess && (
+          <div className="flex flex-wrap items-center gap-2.5">
             <Link
-              href="/paket?pilih=bank-soal-to"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-[#0E1F3A] px-4 py-2 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
+              href="/tryout/simulasi"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#0E1F3A] bg-[#FAF9F6] px-4 py-2 text-xs font-bold text-[#0E1F3A] hover:bg-[#EEF1F5]"
             >
-              <Lock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-              Buka Seluruh Bank Soal
+              Simulasi CAT On-Demand
             </Link>
-          )}
+            {!hasPaidAccess && (
+              <Link
+                href="/paket?pilih=tryout-only"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-[#0E1F3A] px-4 py-2 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
+              >
+                <Lock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                Buka Seluruh Bank Soal
+              </Link>
+            )}
+          </div>
         </div>
 
         {/* FILTER TOPIK */}

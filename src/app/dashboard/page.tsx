@@ -208,7 +208,7 @@ export default function DashboardPage() {
           </Link>
 
           <Link
-            href={hasTryoutAccess ? "/bank-soal" : "/paket?pilih=tryout-only"}
+            href={hasTryoutAccess ? "/tryout/simulasi" : "/paket?pilih=tryout-only"}
             className="group border border-[#0E1F3A]/20 bg-[#FAF9F6] p-5 transition-colors duration-150 hover:border-[#2F5D8C]"
           >
             <div className="flex items-center justify-between">
@@ -217,7 +217,7 @@ export default function DashboardPage() {
               </div>
               {hasTryoutAccess ? (
                 <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#2F5D8C]">
-                  Terbuka
+                  Kapan Saja
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A5568]">
@@ -227,13 +227,13 @@ export default function DashboardPage() {
               )}
             </div>
             <h2 className="mt-4 font-serif text-base font-bold text-[#0E1F3A]">
-              Full Try Out CBT #1 &amp; #2
+              Try Out CAT On-Demand
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#4A5568]">
-              100 soal pilihan ganda · 180 menit · Simulasi CAT berstandar PMK 55/2026
+              25 / 50 / 100 soal acak · Ruang CAT 3-panel dengan Kalkulator, Note, Sheet &amp; Referensi
             </p>
             <span className="mt-3 inline-block text-xs font-bold uppercase tracking-[0.08em] text-[#2F5D8C] group-hover:text-[#0E1F3A]">
-              {hasTryoutAccess ? "Akses paket aktif" : "Aktifkan Ruang Latih"}
+              {hasTryoutAccess ? "Mulai Simulasi Sekarang" : "Aktifkan Ruang Latih"}
             </span>
           </Link>
 
