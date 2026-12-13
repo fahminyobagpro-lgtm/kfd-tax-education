@@ -45,35 +45,63 @@ export interface EcosystemPillar {
   peran: string;
   status: "Aktif" | "Segera Hadir";
   href?: string;
+  image: string;
+  imageAlt: string;
+  tag: string;
 }
 
 export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
   {
     nama: "Verita Akademi",
-    peran: "Kelas persiapan Uji Kompetensi Perpajakan (UKP), latihan bank soal, dan simulasi CAT/CBT terstruktur.",
+    tag: "Kelas & Simulasi UKP",
+    peran:
+      "Kelas persiapan Uji Kompetensi Perpajakan (UKP), latihan bank soal, dan simulasi CAT/CBT terstruktur.",
     status: "Aktif",
     href: "/dashboard",
+    image: "/images/verita-belajar.jpg",
+    imageAlt:
+      "Peserta Verita Indonesia tekun mempelajari modul cetak perpajakan bersama catatan dan kalkulator",
   },
   {
     nama: "Verita Pustaka",
-    peran: "Modul PDF berlisensi, ringkasan regulasi publik, dan rekaman sesi dengan tanggal pembaruan yang jelas.",
+    tag: "Modul PDF & Rekaman",
+    peran:
+      "Modul PDF berlisensi, ringkasan regulasi publik, dan rekaman sesi dengan tanggal pembaruan yang jelas.",
     status: "Aktif",
     href: "/materi",
+    image: "/images/verita-mengajar.jpg",
+    imageAlt:
+      "Pengajar Verita Indonesia menjelaskan alur pembukuan dan perpajakan di depan papan presentasi",
   },
   {
     nama: "Verita Media",
-    peran: "Artikel pembahasan regulasi, tanya jawab terkurasi (FAQ), dan ruang diskusi terbuka bagi praktisi.",
+    tag: "Artikel & Forum",
+    peran:
+      "Artikel pembahasan regulasi, tanya jawab terkurasi (FAQ), dan ruang diskusi terbuka bagi praktisi.",
     status: "Segera Hadir",
+    image: "/images/verita-diskusi.jpg",
+    imageAlt:
+      "Kelompok kecil praktisi berdiskusi aktif membahas studi kasus akuntansi dan perpajakan",
   },
   {
     nama: "Verita Riset",
-    peran: "Kajian perubahan kebijakan perpajakan, akuntansi, dan ekonomi berbasis data publik.",
+    tag: "Kajian Regulasi",
+    peran:
+      "Kajian perubahan kebijakan perpajakan, akuntansi, dan ekonomi berbasis data publik dan literatur.",
     status: "Segera Hadir",
+    image: "/images/verita-riset.jpg",
+    imageAlt:
+      "Peneliti Verita Indonesia menelaah buku regulasi, literatur perpajakan, dan tabel data",
   },
   {
     nama: "Verita Alat",
-    peran: "Kalkulator penghitungan PPh Pasal 21 (TER), PPh Badan, dan simulasi rekonsiliasi fiskal.",
+    tag: "Kalkulator Pajak",
+    peran:
+      "Kalkulator penghitungan PPh Pasal 21 (TER), PPh Badan, dan kertas kerja simulasi rekonsiliasi fiskal.",
     status: "Segera Hadir",
+    image: "/images/verita-belajar.jpg",
+    imageAlt:
+      "Meja kerja akuntansi dengan kalkulator dan catatan hitung perpajakan Verita Indonesia",
   },
 ];
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Clock,
   BookOpen,
@@ -12,6 +13,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
 import { LedgerPatternStrip, SectionHeading } from "@/components/VeritaLogo";
+import { HorizontalCardRail } from "@/components/HorizontalCardRail";
+import { TaxCalculationLedger } from "@/components/TaxCalculationLedger";
+import { RevealSection } from "@/components/RevealSection";
 import {
   LAST_CONTENT_UPDATE,
   SYLLABUS_BATCH_1,
@@ -20,7 +24,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0E1F3A]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0E1F3A] overflow-x-clip">
       <Navbar />
 
       <main id="main-content" className="flex-1">
@@ -37,12 +41,13 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#EEF1F5]/90 sm:text-lg">
-                Verita Akademi menyiapkan praktisi dan staf pajak menghadapi{" "}
+                <strong className="font-semibold text-[#FAF9F6]">Verita Indonesia</strong>{" "}
+                menyiapkan praktisi dan staf pajak menghadapi{" "}
                 <strong className="font-semibold text-[#FAF9F6]">
                   Uji Kompetensi Perpajakan (UKP) PMK Nomor 55 Tahun 2026
                 </strong>{" "}
-                melalui 8 sesi kelas daring, modul Verita Pustaka, dan simulasi CAT/CBT
-                berstandar regulasi publik.
+                melalui kelas daring Verita Akademi, modul Verita Pustaka, dan simulasi
+                CAT/CBT berstandar regulasi publik.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -165,173 +170,235 @@ export default function HomePage() {
           <LedgerPatternStrip />
         </section>
 
-        {/* ARSITEKTUR EKOSISTEM VERITA */}
+        {/* RAIL 1 (KIRI-KANAN ALA DDTC): EKOSISTEM VERITA INDONESIA */}
         <section className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
-          <SectionHeading
-            label="Ekosistem Verita"
-            title="Satu standar mutu untuk media, akademi, dan pustaka"
-            description="Verita dibangun bertahap sebagai rujukan independen di bidang perpajakan, akuntansi, dan ekonomi. Setiap produk tunduk pada standar verifikasi sumber yang sama."
-          />
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
-            {VERITA_ECOSYSTEM.map((item, idx) => {
-              const spanClass = idx < 2 ? "lg:col-span-6" : "lg:col-span-4";
-              const isActive = item.status === "Aktif" && item.href;
-
-              return (
-                <div
-                  key={item.nama}
-                  className={`flex flex-col justify-between rounded border p-6 ${spanClass} ${
-                    isActive
-                      ? "border-[#0E1F3A]/20 bg-[#EEF1F5]"
-                      : "border-[#0E1F3A]/12 bg-[#FAF9F6]"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-lg font-bold text-[#0E1F3A]">
-                        {item.nama}
-                      </h3>
-                      <span
-                        className={`rounded px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] ${
-                          isActive
-                            ? "bg-[#2F5D8C] text-[#FAF9F6]"
-                            : "bg-[#EEF1F5] text-[#4A5568]"
-                        }`}
-                      >
-                        {item.status}
-                      </span>
+          <RevealSection>
+            <HorizontalCardRail
+              ariaLabel="Ekosistem Layanan Verita Indonesia"
+              itemCount={VERITA_ECOSYSTEM.length}
+              headerSlot={
+                <SectionHeading
+                  label="Ekosistem Verita Indonesia"
+                  title="Satu standar mutu untuk media, akademi, dan pustaka"
+                  description="Geser kiri atau kanan untuk menelusuri seluruh pilar Verita Indonesia. Setiap layanan tunduk pada disiplin sumber regulasi publik yang sama."
+                />
+              }
+            >
+              {VERITA_ECOSYSTEM.map((item) => {
+                const isActive = item.status === "Aktif" && item.href;
+                const cardInner = (
+                  <>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF1F5]">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 82vw, 360px"
+                        className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4A5568]">
-                      {item.peran}
-                    </p>
-                  </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
+                            {item.tag}
+                          </span>
+                          {isActive ? (
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-[#0E1F3A] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <span className="rounded bg-[#EEF1F5] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#4A5568]">
+                              Segera Hadir
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-2 font-serif text-xl font-bold text-[#0E1F3A]">
+                          {item.nama}
+                        </h3>
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4A5568]">
+                          {item.peran}
+                        </p>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between border-t border-[#0E1F3A]/10 pt-3">
+                        <span className="text-xs font-semibold text-[#2F5D8C]">
+                          {isActive ? "Buka layanan" : "Dalam pengembangan"}
+                        </span>
+                        <span
+                          className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${
+                            isActive
+                              ? "bg-[#2F5D8C] text-[#FAF9F6]"
+                              : "bg-[#EEF1F5] text-[#4A5568]"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+                    </div>
+                  </>
+                );
 
-                  {isActive && item.href && (
+                if (isActive && item.href) {
+                  return (
                     <Link
+                      key={item.nama}
                       href={item.href}
-                      className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-1 text-xs font-bold uppercase tracking-[0.1em] text-[#2F5D8C] hover:text-[#0E1F3A]"
+                      className="group flex w-[76vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[#2F5D8C]"
                     >
-                      Buka {item.nama}
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                      {cardInner}
                     </Link>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                  );
+                }
+
+                return (
+                  <article
+                    key={item.nama}
+                    className="group flex w-[76vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded border border-[#0E1F3A]/12 bg-[#FAF9F6] transition-transform duration-200 ease-out hover:-translate-y-0.5"
+                  >
+                    {cardInner}
+                  </article>
+                );
+              })}
+            </HorizontalCardRail>
+          </RevealSection>
         </section>
 
         <div className="mx-auto max-w-6xl px-5">
           <div className="verita-ledger-divider" />
         </div>
 
-        {/* STANDAR & PENDAMPINGAN */}
+        {/* STANDAR & PENDAMPINGAN (DENGAN FOTO EDITORIAL DISKUSI) */}
         <section className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-7 lg:col-span-5">
-              <span className="verita-gold-rule" aria-hidden="true" />
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
-                Prinsip Pendampingan
-              </p>
-              <h2 className="mt-2 font-serif text-2xl font-bold leading-snug text-[#0E1F3A]">
-                Standar yang menuntut. Pendampingan yang menuntun.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4A5568]">
-                Uji Kompetensi Perpajakan menuntut ketelitian membaca pasal sekaligus
-                kecepatan berhitung 1,8 menit per soal. Kami melatih kebiasaan analisis
-                terstruktur agar peserta terbiasa menghadapi soal kasus secara tenang.
-              </p>
-              <Link
-                href="/tryout/mini-gratis"
-                className="mt-6 inline-flex min-h-[44px] items-center rounded bg-[#0E1F3A] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#FAF9F6] transition-colors duration-150 hover:bg-[#2F5D8C]"
-              >
-                Uji Tempo di Mini TO
-              </Link>
-            </div>
-
-            <div className="divide-y divide-[#0E1F3A]/12 rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] px-6 lg:col-span-7">
-              {[
-                {
-                  icon: Target,
-                  title: "Presisi: Soal Disusun Mengacu Regulasi Berlaku",
-                  desc: "Setiap butir soal dan modul menyertakan dasar hukum eksplisit (UU HPP, PP 58/2023, PMK 168/2023, PMK 131/2024, PMK 55/2026) serta tanggal pembaruan.",
-                },
-                {
-                  icon: MonitorPlay,
-                  title: "Pendampingan: 8 Sesi Live di Luar Jam Kerja",
-                  desc: "Dirancang bagi staf pajak dan akuntan swasta. Seluruh rekaman kelas dan modul Verita Pustaka tetap dapat diakses ulang sesuai masa keanggotaan.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Keterbukaan: Ranking Anonim & Koreksi Terbuka",
-                  desc: "Ranking angkatan ditampilkan secara anonim. Pembahasan dibuka setelah periode Try Out ditutup agar evaluasi berjalan adil bagi seluruh peserta.",
-                },
-              ].map((item) => (
-                <div key={item.title} className="flex gap-4 py-6">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#2F5D8C]">
-                    <item.icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-base font-bold text-[#0E1F3A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4A5568]">
-                      {item.desc}
-                    </p>
-                  </div>
+          <RevealSection>
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="overflow-hidden rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <Image
+                    src="/images/verita-diskusi.jpg"
+                    alt="Kelompok kecil profesional Indonesia berdiskusi studi kasus perpajakan di Verita Indonesia"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-top"
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+                <div className="p-6">
+                  <span className="verita-gold-rule" aria-hidden="true" />
+                  <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
+                    Prinsip Pendampingan
+                  </p>
+                  <h2 className="mt-2 font-serif text-2xl font-bold leading-snug text-[#0E1F3A]">
+                    Standar yang menuntut. Pendampingan yang menuntun.
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4A5568]">
+                    Uji Kompetensi Perpajakan menuntut ketelitian membaca pasal sekaligus
+                    tempo 1,8 menit per soal. Kami melatih kebiasaan analisis terstruktur
+                    bersama pengajar dan sesama praktisi.
+                  </p>
+                  <Link
+                    href="/tryout/mini-gratis"
+                    className="mt-5 inline-flex min-h-[44px] items-center rounded bg-[#0E1F3A] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#FAF9F6] transition-colors duration-150 hover:bg-[#2F5D8C]"
+                  >
+                    Uji Tempo di Mini TO
+                  </Link>
+                </div>
+              </div>
 
-        {/* SILABUS 8 SESI VERITA AKADEMI */}
-        <section id="akademi" className="border-y border-[#0E1F3A]/12 bg-[#EEF1F5] py-16 lg:py-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <SectionHeading
-                label="Kurikulum Verita Akademi · UKP Tingkat B"
-                title="8 sesi kelas daring dan 2x Full Try Out CBT"
-              />
-              <div className="text-xs font-medium text-[#4A5568]">
-                <p className="inline-flex items-center gap-1.5 font-semibold text-[#0E1F3A]">
-                  <Clock className="h-4 w-4 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
-                  4 Minggu · 2 Sesi/Minggu · 2 Jam/Sesi
-                </p>
-                <p className="mt-1">Diperbarui: {LAST_CONTENT_UPDATE}</p>
+              <div className="divide-y divide-[#0E1F3A]/12 rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] px-6 lg:col-span-7">
+                {[
+                  {
+                    icon: Target,
+                    title: "Presisi: Soal Disusun Mengacu Regulasi Berlaku",
+                    desc: "Setiap butir soal dan modul menyertakan dasar hukum eksplisit (UU HPP, PP 58/2023, PMK 168/2023, PMK 131/2024, PMK 55/2026) serta tanggal pembaruan.",
+                  },
+                  {
+                    icon: MonitorPlay,
+                    title: "Pendampingan: 8 Sesi Live di Luar Jam Kerja",
+                    desc: "Dirancang bagi staf pajak dan akuntan swasta. Seluruh rekaman kelas dan modul Verita Pustaka tetap dapat diakses ulang sesuai masa keanggotaan.",
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "Keterbukaan: Ranking Anonim & Koreksi Terbuka",
+                    desc: "Ranking angkatan ditampilkan secara anonim. Pembahasan dibuka setelah periode Try Out ditutup agar evaluasi berjalan adil bagi seluruh peserta.",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="flex gap-4 py-6">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#2F5D8C]">
+                      <item.icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-base font-bold text-[#0E1F3A]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#4A5568]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
+          </RevealSection>
+        </section>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {SYLLABUS_BATCH_1.map((s) => (
-                <article
-                  key={s.sesi}
-                  className="flex gap-4 rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5"
-                >
-                  <div className="verita-tabular flex h-10 w-10 shrink-0 items-center justify-center rounded bg-[#0E1F3A] text-sm font-bold text-[#FAF9F6]">
-                    {String(s.sesi).padStart(2, "0")}
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-serif text-base font-bold text-[#0E1F3A]">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="verita-ledger-divider" />
+        </div>
+
+        {/* ELEMEN AKUNTANSI & PERPAJAKAN (TABEL TABULAR-NUMS INTERAKTIF) */}
+        <RevealSection>
+          <TaxCalculationLedger />
+        </RevealSection>
+
+        {/* RAIL 2 (KIRI-KANAN): KURIKULUM 8 SESI VERITA AKADEMI */}
+        <section id="akademi" className="border-y border-[#0E1F3A]/12 bg-[#EEF1F5] py-16 lg:py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <RevealSection>
+              <HorizontalCardRail
+                ariaLabel="Kurikulum 8 Sesi Verita Akademi UKP Tingkat B"
+                itemCount={SYLLABUS_BATCH_1.length}
+                headerSlot={
+                  <SectionHeading
+                    label="Kurikulum Verita Akademi · UKP Tingkat B"
+                    title="8 sesi kelas daring dan 2x Full Try Out CBT"
+                    description={`4 Minggu · 2 Sesi/Minggu · 2 Jam/Sesi. Diperbarui ${LAST_CONTENT_UPDATE}. Geser kartu untuk melihat cakupan dan rujukan pasal tiap sesi.`}
+                  />
+                }
+              >
+                {SYLLABUS_BATCH_1.map((s) => (
+                  <article
+                    key={s.sesi}
+                    className="flex w-[76vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[#2F5D8C]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="verita-tabular inline-flex h-9 w-9 items-center justify-center rounded bg-[#0E1F3A] text-xs font-bold text-[#FAF9F6]">
+                          {String(s.sesi).padStart(2, "0")}
+                        </span>
+                        <span className="rounded bg-[#EEF1F5] px-2.5 py-1 text-[11px] font-bold text-[#2F5D8C]">
+                          Tingkat {s.tingkat}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-serif text-lg font-bold leading-snug text-[#0E1F3A]">
                         {s.judul}
                       </h3>
-                      <span className="rounded bg-[#EEF1F5] px-2 py-0.5 text-[11px] font-bold text-[#2F5D8C]">
-                        Tingkat {s.tingkat}
-                      </span>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#4A5568]">
+                        {s.subMateri}
+                      </p>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4A5568]">
-                      {s.subMateri}
+                    <p className="mt-5 flex items-start gap-1.5 border-t border-[#0E1F3A]/10 pt-3 text-[11px] font-semibold text-[#2F5D8C]">
+                      <BookOpen
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                      <span>{s.sumberUtama}</span>
                     </p>
-                    <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#2F5D8C]">
-                      <BookOpen className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-                      Sumber: {s.sumberUtama}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  </article>
+                ))}
+              </HorizontalCardRail>
+            </RevealSection>
           </div>
         </section>
 
@@ -342,12 +409,12 @@ export default function HomePage() {
         <section className="border-t border-[#0E1F3A]/12 bg-[#EEF1F5] py-14">
           <div className="mx-auto max-w-6xl px-5">
             <SectionHeading
-              label="Janji Verita"
+              label="Janji Verita Indonesia"
               title="Menjaga ketelitian dan kerendahan hati ilmiah"
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
+                <p className="verita-tabular text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
                   01 · Sumber Terbuka
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#0E1F3A]">
@@ -356,7 +423,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
+                <p className="verita-tabular text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
                   02 · Tanggal Pembaruan
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#0E1F3A]">
@@ -365,7 +432,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
+                <p className="verita-tabular text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
                   03 · Koreksi Terbuka
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#0E1F3A]">
@@ -380,7 +447,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
+                <p className="verita-tabular text-xs font-bold uppercase tracking-[0.12em] text-[#2F5D8C]">
                   04 · Independensi
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#0E1F3A]">
@@ -389,7 +456,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="mt-6 flex items-center justify-between text-xs text-[#4A5568]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A5568]">
               <span className="inline-flex items-center gap-1.5">
                 <FileText className="h-4 w-4 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
                 Pembaruan terakhir: {LAST_CONTENT_UPDATE}

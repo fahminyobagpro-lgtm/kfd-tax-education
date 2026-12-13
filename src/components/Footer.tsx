@@ -14,8 +14,8 @@ export function Footer() {
             Mengejar yang benar, setiap hari.
           </p>
           <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-[#EEF1F5]/85">
-            Ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi. Disusun
-            dengan standar yang menuntut dan pendampingan yang menuntun.
+            Verita Indonesia adalah ekosistem media dan akademi perpajakan, akuntansi, dan
+            ekonomi. Standar yang menuntut. Pendampingan yang menuntun.
           </p>
           <p className="mt-4 text-xs text-[#EEF1F5]/80">
             <a href="mailto:halo@verita.id" className="underline underline-offset-2 hover:text-[#C9A227]">
@@ -95,16 +95,16 @@ export function Footer() {
               .
             </li>
             <li>
-              Verita adalah lembaga edukasi independen. Verita tidak berafiliasi dengan
-              DJP maupun Kementerian Keuangan, dan tidak pernah mengklaim akses atau
-              informasi internal instansi.
+              Verita Indonesia adalah lembaga edukasi independen. Verita Indonesia tidak
+              berafiliasi dengan DJP maupun Kementerian Keuangan, dan tidak pernah
+              mengklaim akses atau informasi internal instansi.
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-[#EEF1F5]/12 py-4 text-center text-xs text-[#EEF1F5]/75">
-        © 2026 Verita (verita.id). Seluruh hak cipta dilindungi.
+        © 2026 Verita Indonesia (verita.id). Seluruh hak cipta dilindungi.
       </div>
     </footer>
   );

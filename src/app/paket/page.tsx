@@ -213,11 +213,11 @@ function PaketContent() {
                 </strong>
               </p>
               <div className="mt-3 rounded border border-[#EEF1F5]/15 bg-[#FAF9F6]/5 p-3.5 text-xs space-y-1">
-                <p className="font-bold text-[#FAF9F6]">Rekening Resmi Verita</p>
+                <p className="font-bold text-[#FAF9F6]">Rekening Resmi Verita Indonesia</p>
                 <p className="verita-tabular text-xs font-semibold text-[#C9A227]">
                   [NOMOR REKENING AKAN DIISI SEBELUM LAUNCH]
                 </p>
-                <p className="text-[#EEF1F5]/80">a.n. Verita (verita.id)</p>
+                <p className="text-[#EEF1F5]/80">a.n. Verita Indonesia (verita.id)</p>
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-xs text-[#EEF1F5]/85">
                 <ShieldCheck

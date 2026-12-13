@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Mail, BookOpen, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -36,13 +37,25 @@ export default function KoreksiPage() {
           Kembali ke Beranda
         </Link>
 
-        <div className="mt-4">
-          <SectionHeading
-            as="h1"
-            label="Janji Verita · Keterbukaan"
-            title="Halaman Koreksi Terbuka"
-            description="Kebenaran adalah cita-cita yang dikejar setiap hari. Apabila Anda menemukan kekeliruan pasal, perubahan peraturan terbaru, atau kesalahan hitung pada modul dan soal Verita, silakan laporkan agar segera kami perbaiki secara terbuka."
-          />
+        <div className="mt-4 grid gap-6 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              as="h1"
+              label="Janji Verita Indonesia · Keterbukaan"
+              title="Halaman Koreksi Terbuka"
+              description="Kebenaran adalah cita-cita yang dikejar setiap hari. Apabila Anda menemukan kekeliruan pasal, perubahan peraturan terbaru, atau kesalahan hitung pada modul dan soal Verita Indonesia, silakan laporkan agar segera kami perbaiki secara terbuka."
+            />
+          </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-[#0E1F3A]/15 lg:col-span-5">
+            <Image
+              src="/images/verita-riset.jpg"
+              alt="Peneliti Verita Indonesia menelaah buku regulasi dan literatur perpajakan"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover object-top"
+            />
+          </div>
         </div>
 
         {/* CARA MELAPORKAN KOREKSI */}

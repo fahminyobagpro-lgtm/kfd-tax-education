@@ -74,7 +74,9 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 shadow-sm sm:p-8">
         <span className="verita-gold-rule" aria-hidden="true" />
         <h1 className="mt-3 font-serif text-2xl font-bold text-[#0E1F3A]">
-          {mode === "login" ? "Masuk ke Akun Verita" : "Buat Akun Peserta Verita"}
+          {mode === "login"
+            ? "Masuk ke Akun Verita Indonesia"
+            : "Buat Akun Peserta Verita Indonesia"}
         </h1>
         <p className="mt-1 text-xs text-[#4A5568]">
           Akses Verita Akademi, modul Verita Pustaka, dan riwayat Try Out CBT Anda.

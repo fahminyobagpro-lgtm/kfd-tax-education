@@ -606,7 +606,7 @@ export default function AdminPage() {
                   Database Terhubung
                 </p>
                 <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A]">
-                  Panel Admin Verita
+                  Panel Admin Verita Indonesia
                 </h1>
               </div>
               <button

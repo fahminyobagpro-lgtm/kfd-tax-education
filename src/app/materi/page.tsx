@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Video,
   FileText,
@@ -100,21 +101,33 @@ export default function MateriPage() {
           Kembali ke Dashboard
         </Link>
 
-        <div className="mt-3">
-          <span className="verita-gold-rule" aria-hidden="true" />
-          <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
-            Verita Pustaka &amp; Verita Akademi
-          </p>
-          <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A] sm:text-3xl">
-            Modul Pembelajaran &amp; Jadwal Live
-          </h1>
-          <p className="mt-1.5 text-sm text-[#4A5568]">
-            Seluruh modul bersumber dari regulasi publik dan literatur akademis ·
-            Pembaruan terakhir: {LAST_CONTENT_UPDATE} ·{" "}
-            <Link href="/koreksi" className="font-semibold text-[#2F5D8C] underline">
-              Laporkan koreksi
-            </Link>
-          </p>
+        <div className="mt-3 grid gap-6 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
+          <div className="lg:col-span-7">
+            <span className="verita-gold-rule" aria-hidden="true" />
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
+              Verita Pustaka · Verita Indonesia
+            </p>
+            <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A] sm:text-3xl">
+              Modul Pembelajaran &amp; Jadwal Live
+            </h1>
+            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#4A5568]">
+              Seluruh modul bersumber dari regulasi publik dan literatur akademis ·
+              Pembaruan terakhir: {LAST_CONTENT_UPDATE} ·{" "}
+              <Link href="/koreksi" className="font-semibold text-[#2F5D8C] underline">
+                Laporkan koreksi
+              </Link>
+            </p>
+          </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-[#0E1F3A]/15 lg:col-span-5">
+            <Image
+              src="/images/verita-mengajar.jpg"
+              alt="Pengajar Verita Indonesia menjelaskan skema perpajakan dan akuntansi pada sesi kelas"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover object-top"
+            />
+          </div>
         </div>
 
         {/* VIDEO PLAYER EMBED */}

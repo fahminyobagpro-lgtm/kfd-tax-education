@@ -92,7 +92,7 @@ export function Navbar() {
         <Link
           href="/"
           className="inline-flex min-h-[44px] items-center"
-          aria-label="Beranda Verita"
+          aria-label="Beranda Verita Indonesia"
         >
           <VeritaLogo variant="light" />
         </Link>

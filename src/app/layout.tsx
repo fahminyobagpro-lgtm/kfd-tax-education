@@ -17,10 +17,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Verita: Mengejar yang benar, setiap hari.",
+  title: "Verita Indonesia: Mengejar yang benar, setiap hari.",
   description:
-    "Ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi. Verita Akademi menyelenggarakan persiapan Uji Kompetensi Perpajakan (UKP) PMK Nomor 55 Tahun 2026.",
+    "Verita Indonesia adalah ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi. Persiapan Uji Kompetensi Perpajakan (UKP) PMK Nomor 55 Tahun 2026 melalui Verita Akademi dan Verita Pustaka.",
   metadataBase: new URL("https://verita.id"),
+  openGraph: {
+    title: "Verita Indonesia: Mengejar yang benar, setiap hari.",
+    description:
+      "Ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi. Berat di latihan, ringan di ujian.",
+    url: "https://verita.id",
+    siteName: "Verita Indonesia",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

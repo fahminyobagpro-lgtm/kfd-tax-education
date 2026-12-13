@@ -1,7 +1,7 @@
-# Verita — Design System (Brand Guidelines v2.0)
+# Verita Indonesia — Design System (Brand Guidelines v2.0)
 
 ## 1. Identitas
-- **Nama:** Verita (`verita.id`, `halo@verita.id`)
+- **Nama & Wordmark:** Verita Indonesia / `VERITA INDONESIA` (`verita.id`, `halo@verita.id`)
 - **Tagline utama:** "Mengejar yang benar, setiap hari."
 - **Slogan kelas:** "Berat di latihan, ringan di ujian."
 - **Slogan pendampingan:** "Standar yang menuntut. Pendampingan yang menuntun."

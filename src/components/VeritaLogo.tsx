@@ -54,17 +54,21 @@ export function VeritaLogo({
   const subColor = variant === "dark" ? "text-[#EEF1F5]/80" : "text-[#4A5568]";
 
   return (
-    <span className="inline-flex items-center gap-2.5 sm:gap-3">
-      <VeritaMark variant={variant} size={34} className="shrink-0 sm:h-9 sm:w-9" />
+    <span className="inline-flex items-center gap-2 sm:gap-3">
+      <VeritaMark
+        variant={variant}
+        size={32}
+        className="shrink-0 sm:h-9 sm:w-9"
+      />
       <span className="leading-none">
         <span
-          className={`verita-wordmark block text-[16px] leading-tight sm:text-[17px] ${titleColor}`}
+          className={`verita-wordmark block whitespace-nowrap text-[12.5px] leading-tight tracking-[0.12em] sm:text-[15.5px] sm:tracking-[0.16em] ${titleColor}`}
         >
-          VERITA
+          VERITA INDONESIA
         </span>
         {showSubtitle && (
           <span
-            className={`mt-1 block text-[8.5px] font-semibold uppercase tracking-[0.1em] sm:text-[9.5px] sm:tracking-[0.12em] ${subColor}`}
+            className={`mt-1 block whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.09em] sm:text-[9.5px] sm:tracking-[0.12em] ${subColor}`}
           >
             {subtitle}
           </span>
