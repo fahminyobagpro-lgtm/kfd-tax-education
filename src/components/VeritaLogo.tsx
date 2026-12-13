@@ -156,3 +156,79 @@ export function SectionHeading({
     </div>
   );
 }
+
+/**
+ * Tanda V tegas khas Verita (lengan kanan lebih panjang) sebagai pengganti
+ * bullet atau centang standar pada daftar fasilitas & stempel verifikasi.
+ */
+export function VeritaVCheck({
+  tone = "steel",
+  className = "h-4 w-4",
+}: {
+  tone?: "steel" | "navy" | "gold";
+  className?: string;
+}) {
+  const color =
+    tone === "gold" ? "#C9A227" : tone === "navy" ? "#0E1F3A" : "#2F5D8C";
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`shrink-0 ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 8.5L8.2 15.2L16.5 4.2"
+        stroke={color}
+        strokeWidth="2.2"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Stempel Mutu Verita: blok metadata bergaris tegas yang menerjemahkan
+ * Janji Verita (sumber regulasi publik & tanggal pembaruan) secara konsisten.
+ */
+export function VeritaQualityStamp({
+  dasar,
+  pembaruan,
+  tone = "light",
+  className = "",
+}: {
+  dasar: string;
+  pembaruan: string;
+  tone?: "light" | "dark";
+  className?: string;
+}) {
+  const isDark = tone === "dark";
+  return (
+    <div
+      className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 border border-l-2 px-3 py-1.5 text-[11px] leading-snug ${
+        isDark
+          ? "border-[#EEF1F5]/20 border-l-[#C9A227] bg-[#0E1F3A] text-[#EEF1F5]"
+          : "border-[#0E1F3A]/15 border-l-[#C9A227] bg-[#EEF1F5] text-[#0E1F3A]"
+      } ${className}`}
+    >
+      <span className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.08em]">
+        <VeritaVCheck tone={isDark ? "gold" : "navy"} className="h-3.5 w-3.5" />
+        Terverifikasi
+      </span>
+      <span aria-hidden="true" className={isDark ? "text-[#EEF1F5]/40" : "text-[#0E1F3A]/30"}>
+        ·
+      </span>
+      <span className={isDark ? "text-[#EEF1F5]/90" : "text-[#2F5D8C] font-semibold"}>
+        Dasar: {dasar}
+      </span>
+      <span aria-hidden="true" className={isDark ? "text-[#EEF1F3]/40" : "text-[#0E1F3A]/30"}>
+        ·
+      </span>
+      <span className={`verita-tabular ${isDark ? "text-[#EEF1F5]/80" : "text-[#4A5568]"}`}>
+        Pembaruan: {pembaruan}
+      </span>
+    </div>
+  );
+}

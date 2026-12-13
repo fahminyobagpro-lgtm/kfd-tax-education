@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, Calculator } from "lucide-react";
 import { LAST_CONTENT_UPDATE } from "@/data/mockData";
-import { SectionHeading } from "@/components/VeritaLogo";
+import { SectionHeading, VeritaQualityStamp } from "@/components/VeritaLogo";
 
 interface LedgerRow {
   kode: string;
@@ -132,7 +132,7 @@ export function TaxCalculationLedger() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded border border-[#0E1F3A]/20 bg-[#FAF9F6]">
+          <div className="overflow-hidden border border-[#0E1F3A]/20 bg-[#FAF9F6]">
             <div className="flex items-center justify-between border-b border-[#0E1F3A]/15 bg-[#0E1F3A] px-5 py-3.5 text-[#FAF9F6]">
               <div className="flex items-center gap-2">
                 <Calculator
@@ -160,13 +160,13 @@ export function TaxCalculationLedger() {
                     <th className="px-4 py-3 text-right">Nilai</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0E1F3A]/10">
+                <tbody className="divide-y divide-[#0E1F3A]/12">
                   {rows.map((row) => (
                     <tr
                       key={row.kode}
                       className={
                         row.highlight
-                          ? "bg-[#EEF1F5] font-semibold text-[#0E1F3A]"
+                          ? "border-t-2 border-t-[#C9A227] bg-[#EEF1F5] font-semibold text-[#0E1F3A]"
                           : "bg-[#FAF9F6] text-[#0E1F3A]"
                       }
                     >
@@ -186,6 +186,17 @@ export function TaxCalculationLedger() {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="border-t border-[#0E1F3A]/15 bg-[#FAF9F6] px-4 py-3">
+              <VeritaQualityStamp
+                dasar={
+                  activeTab === "pph21"
+                    ? "PP 58/2023 & PMK 168/2023"
+                    : "UU PPh Ps 9, 17 & 31E"
+                }
+                pembaruan={LAST_CONTENT_UPDATE}
+              />
             </div>
           </div>
         </div>

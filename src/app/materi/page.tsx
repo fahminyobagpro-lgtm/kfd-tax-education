@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { VeritaQualityStamp } from "@/components/VeritaLogo";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 import { LAST_CONTENT_UPDATE, VERITA_PHOTOS } from "@/data/mockData";
 
@@ -101,32 +102,40 @@ export default function MateriPage() {
           Kembali ke Dashboard
         </Link>
 
-        <div className="mt-3 grid gap-6 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
+        <div className="mt-3 grid gap-6 border border-[#0E1F3A]/20 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
           <div className="lg:col-span-7">
             <span className="verita-gold-rule" aria-hidden="true" />
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
-              Verita Pustaka · Verita Indonesia
+              Verita Pustaka · Modul Bahan Bacaan
             </p>
             <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A] sm:text-3xl">
-              Modul Pembelajaran &amp; Jadwal Live
+              Modul Bahan Bacaan per Bagian
             </h1>
             <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#4A5568]">
-              Seluruh modul bersumber dari regulasi publik dan literatur akademis ·
-              Pembaruan terakhir: {LAST_CONTENT_UPDATE} ·{" "}
-              <Link href="/koreksi" className="font-semibold text-[#2F5D8C] underline">
-                Laporkan koreksi
+              Terbuka bagi peserta <strong className="text-[#0E1F3A]">Kelas Smith</strong>{" "}
+              dan <strong className="text-[#0E1F3A]">Kelas Pacioli</strong>. Untuk jadwal
+              Zoom dan rekaman kelas live, buka ruang{" "}
+              <Link href="/kelas-live" className="font-semibold text-[#2F5D8C] underline">
+                Kelas Live
               </Link>
+              .
             </p>
+            <div className="mt-4">
+              <VeritaQualityStamp
+                dasar="UU HPP · PP 58/2023 · PMK 55/2026"
+                pembaruan={LAST_CONTENT_UPDATE}
+              />
+            </div>
           </div>
-          <div className="verita-photo-frame aspect-[16/10] w-full rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
+          <div className="verita-duotone-frame aspect-[16/10] w-full border border-[#0E1F3A]/20 lg:col-span-5">
             <Image
-              src={VERITA_PHOTOS.mengajar}
-              alt="Pengajar Verita Indonesia memaparkan skema perpajakan dan akuntansi di depan layar kelas kepada peserta"
+              src={VERITA_PHOTOS.pustaka}
+              alt="Ruang baca perpustakaan akademik Verita Pustaka"
               fill
               priority
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="verita-photo object-cover object-[50%_38%]"
+              className="verita-duotone-img object-cover object-[50%_45%]"
             />
           </div>
         </div>

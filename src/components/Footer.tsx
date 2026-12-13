@@ -4,7 +4,7 @@ import { LAST_CONTENT_UPDATE } from "@/data/mockData";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0E1F3A] text-[#EEF1F5]">
+    <footer className="verita-ledger-dark text-[#EEF1F5]">
       <LedgerPatternStrip className="border-b border-[#EEF1F5]/12" />
 
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-12">
@@ -32,10 +32,10 @@ export function Footer() {
           <ul className="mt-3 space-y-1 text-sm">
             <li>
               <Link
-                href="/#akademi"
+                href="/kelas-live"
                 className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
-                Verita Akademi (UKP)
+                Kelas Live (Kelas Pacioli)
               </Link>
             </li>
             <li>
@@ -43,7 +43,7 @@ export function Footer() {
                 href="/materi"
                 className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
-                Verita Pustaka (Modul)
+                Modul Bacaan (Verita Pustaka)
               </Link>
             </li>
             <li>

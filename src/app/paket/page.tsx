@@ -11,10 +11,10 @@ import { createSupabaseBrowserClient } from "@/lib/supabase";
 
 function PaketContent() {
   const searchParams = useSearchParams();
-  const initialSlug = searchParams.get("pilih") || "kelas-intensif";
+  const initialSlug = searchParams.get("pilih") || "kelas-pacioli";
   const paidPackages = PACKAGES.filter((p) => p.harga > 0);
   const [selectedSlug, setSelectedSlug] = useState(
-    paidPackages.some((p) => p.slug === initialSlug) ? initialSlug : "kelas-intensif"
+    paidPackages.some((p) => p.slug === initialSlug) ? initialSlug : "kelas-pacioli"
   );
   const [nama, setNama] = useState("");
   const [wa, setWa] = useState("");
@@ -25,7 +25,7 @@ function PaketContent() {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
 
   const selectedPkg =
-    paidPackages.find((p) => p.slug === selectedSlug) ?? paidPackages[1];
+    paidPackages.find((p) => p.slug === selectedSlug) ?? paidPackages[paidPackages.length - 1];
 
   useEffect(() => {
     async function checkAuth() {

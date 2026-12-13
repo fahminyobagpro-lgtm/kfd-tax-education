@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import veritaBelajarImg from "../../public/images/verita-belajar.jpg";
-import veritaMengajarImg from "../../public/images/verita-mengajar.jpg";
+import veritaPendampinganImg from "../../public/images/verita-pendampingan.jpg";
+import veritaPustakaImg from "../../public/images/verita-pustaka.jpg";
 import veritaDiskusiImg from "../../public/images/verita-diskusi.jpg";
 import veritaRisetImg from "../../public/images/verita-riset.jpg";
 import veritaAlurPajakImg from "../../public/images/verita-alur-pajak.jpg";
@@ -9,11 +10,36 @@ export const LAST_CONTENT_UPDATE = "13 Desember 2026";
 
 export const VERITA_PHOTOS = {
   belajar: veritaBelajarImg,
-  mengajar: veritaMengajarImg,
+  pendampingan: veritaPendampinganImg,
+  pustaka: veritaPustakaImg,
   diskusi: veritaDiskusiImg,
   riset: veritaRisetImg,
   alurPajak: veritaAlurPajakImg,
 } as const;
+
+export interface CorrectionEntry {
+  tanggal: string;
+  bagian: string;
+  ringkasan: string;
+  rujukan: string;
+}
+
+export const CORRECTION_LOG: CorrectionEntry[] = [
+  {
+    tanggal: "13 Des 2026",
+    bagian: "Silabus & Bank Soal UKP Tingkat B",
+    ringkasan:
+      "Penyelarasan cakupan ujian dengan PMK Nomor 55 Tahun 2026 (100 soal pilihan ganda, 180 menit, passing grade 60, tanpa materi Kode Etik Profesi pada ujian BPPK).",
+    rujukan: "PMK Nomor 55 Tahun 2026",
+  },
+  {
+    tanggal: "12 Des 2026",
+    bagian: "Modul PPh Pasal 21 & PPN",
+    ringkasan:
+      "Penyesuaian rujukan pasal DPP Nilai Lain 11/12 pada contoh faktur pajak PPN serta pembaruan contoh penghitungan Masa Pajak Terakhir skema TER PPh Pasal 21.",
+    rujukan: "PMK 131/2024 · PP 58/2023 · PMK 168/2023",
+  },
+];
 
 export interface SyllabusSession {
   sesi: number;
@@ -76,20 +102,20 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     href: "/dashboard",
     image: veritaBelajarImg,
     imageAlt:
-      "Peserta Verita Indonesia tekun belajar dan mengerjakan latihan dengan laptop serta buku catatan di ruang kerja",
+      "Peserta Verita Indonesia tekun belajar mandiri dengan laptop di meja kerja terang",
     imagePosition: "object-[50%_20%]",
   },
   {
     nama: "Verita Pustaka",
-    tag: "Modul PDF & Rekaman",
+    tag: "Modul Bacaan & Referensi",
     peran:
-      "Modul PDF berlisensi, ringkasan regulasi publik, dan rekaman sesi dengan tanggal pembaruan yang jelas.",
+      "Modul bahan bacaan per bagian, ringkasan regulasi publik, dan referensi belajar dengan tanggal pembaruan yang jelas.",
     status: "Aktif",
     href: "/materi",
-    image: veritaMengajarImg,
+    image: veritaPustakaImg,
     imageAlt:
-      "Pengajar Verita Indonesia memaparkan materi di depan layar presentasi kepada peserta pelatihan",
-    imagePosition: "object-[50%_38%]",
+      "Ruang baca perpustakaan akademik dengan jajaran buku referensi dan peserta belajar",
+    imagePosition: "object-[50%_45%]",
   },
   {
     nama: "Verita Media",
@@ -99,7 +125,7 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     status: "Segera Hadir",
     image: veritaDiskusiImg,
     imageAlt:
-      "Kelompok kecil praktisi berdiskusi menelaah dokumen cetak dan grafik studi kasus di ruang rapat",
+      "Tiga praktisi berdiskusi aktif membahas studi kasus perpajakan dengan laptop dan catatan",
     imagePosition: "object-[50%_20%]",
   },
   {
@@ -110,8 +136,8 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     status: "Segera Hadir",
     image: veritaRisetImg,
     imageAlt:
-      "Peneliti Verita Indonesia menelaah grafik data ekonomi, buku referensi, dan catatan kajian di meja kerja",
-    imagePosition: "object-[50%_18%]",
+      "Peneliti Verita Indonesia mencatat telaah regulasi di depan dokumen dan layar kerja",
+    imagePosition: "object-[50%_20%]",
   },
   {
     nama: "Verita Alat",
@@ -121,7 +147,7 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     status: "Segera Hadir",
     image: veritaAlurPajakImg,
     imageAlt:
-      "Ilustrasi pemetaan diagram alur penghitungan pajak dan akuntansi di papan kaca ruang kerja",
+      "Meja kerja akuntansi dengan laptop, kalkulator, dan buku catatan hitung perpajakan",
     imagePosition: "object-center",
   },
 ];
@@ -206,50 +232,66 @@ export const PACKAGES: PackagePlan[] = [
     fitur: [
       "Akses 1x Mini Try Out CBT (format CAT)",
       "Skor otomatis dan peta penguasaan per topik",
-      "Akses sesi pengenalan bulanan",
       "Ringkasan silabus UKP PMK 55/2026",
     ],
     ctaText: "Coba Mini TO Gratis",
     ctaHref: "/tryout/mini-gratis",
   },
   {
-    slug: "bank-soal-to",
-    subBrand: "Verita Akademi · Latihan Mandiri",
-    nama: "Bank Soal + Try Out CBT",
-    badge: "Mandiri",
-    harga: 199000,
-    hargaLabel: "Rp199.000",
+    slug: "tryout-only",
+    subBrand: "Tingkat 01 · Ruang Latih",
+    nama: "Simulasi Try Out CBT",
+    harga: 99000,
+    hargaLabel: "Rp99.000",
     durasi: "Akses 3 Bulan",
     deskripsi:
-      "Untuk praktisi dan staf pajak yang sudah menguasai dasar teori dan ingin melatih ketepatan serta kecepatan CAT.",
+      "Bagi praktisi yang sudah menguasai teori dan ingin melatih ketepatan serta tempo 180 menit secara berulang.",
     fitur: [
-      "Target 350 soal UKP Tingkat B per topik (diperbarui bertahap)",
-      "2x Full Try Out CBT (100 soal, durasi 180 menit)",
-      "Pembahasan detail beserta dasar hukum UU/PP/PMK",
-      "Ranking anonim angkatan dan riwayat skor",
+      "Akses simulasi Try Out CBT berulang dengan variasi soal acak",
+      "Timer server 180 menit sesuai format UKP PMK 55/2026",
+      "Ranking anonim angkatan dan riwayat perkembangan skor",
+      "Pembahasan ringkas beserta rujukan pasal regulasi publik",
     ],
-    ctaText: "Pilih Paket Mandiri",
-    ctaHref: "/paket?pilih=bank-soal-to",
+    ctaText: "Pilih Ruang Latih",
+    ctaHref: "/paket?pilih=tryout-only",
   },
   {
-    slug: "kelas-intensif",
-    subBrand: "Verita Akademi · Pendampingan",
-    nama: "Kelas Intensif Batch 1",
-    badge: "Lengkap",
+    slug: "kelas-smith",
+    subBrand: "Tingkat 02 · Belajar Mandiri",
+    nama: "Verita Akademi — Kelas Smith",
+    harga: 249000,
+    hargaLabel: "Rp249.000",
+    durasi: "Akses 3 Bulan",
+    deskripsi:
+      "Jalur belajar mandiri lengkap tanpa terikat jadwal kelas daring: latihan soal terfokus dan modul bahan bacaan.",
+    fitur: [
+      "Seluruh fasilitas Tingkat 01 (Simulasi Try Out CBT)",
+      "Bank Soal per topik (KUP, PPh OP, PPh 21 TER, PPN, PPh Badan)",
+      "Akses penuh Modul Bahan Bacaan Verita Pustaka per bagian",
+      "Stempel verifikasi dasar hukum UU, PP, dan PMK pada tiap materi",
+    ],
+    ctaText: "Pilih Kelas Smith",
+    ctaHref: "/paket?pilih=kelas-smith",
+  },
+  {
+    slug: "kelas-pacioli",
+    subBrand: "Tingkat 03 · UKP Tingkat B",
+    nama: "Verita Akademi — Kelas Pacioli",
+    badge: "Batch 1",
     harga: 750000,
     hargaLabel: "Rp750.000",
     durasi: "4 Minggu + Akses 4 Bulan",
     deskripsi:
-      "Standar yang menuntut, pendampingan yang menuntun. Kombinasi 8 sesi live dan modul Verita Pustaka.",
+      "Standar yang menuntut, pendampingan yang menuntun. Kombinasi penuh latihan, modul pustaka, dan bimbingan langsung.",
     fitur: [
-      "Seluruh fasilitas paket Bank Soal + Try Out CBT",
-      "8 sesi kelas daring interaktif (2 jam/sesi di luar jam kerja)",
-      "Akses rekaman video dan modul PDF Verita Pustaka",
-      "Grup pendampingan diskusi bersama tim pengajar",
+      "Seluruh fasilitas Kelas Smith (Try Out, Bank Soal & Modul Pustaka)",
+      "8 sesi Live Teaching daring (2 jam/sesi di luar jam kerja)",
+      "Rekaman video seluruh sesi kelas untuk diulang kapan saja",
+      "Grup pendampingan diskusi kasus bersama tim pengajar",
       "Invoice resmi perusahaan dan sertifikat keikutsertaan",
     ],
-    ctaText: "Daftar Kelas Intensif",
-    ctaHref: "/paket?pilih=kelas-intensif",
+    ctaText: "Daftar Kelas Pacioli",
+    ctaHref: "/paket?pilih=kelas-pacioli",
     highlight: true,
   },
 ];

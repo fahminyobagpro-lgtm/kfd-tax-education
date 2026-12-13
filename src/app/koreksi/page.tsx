@@ -3,25 +3,8 @@ import Image from "next/image";
 import { ArrowLeft, Mail, BookOpen, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { SectionHeading } from "@/components/VeritaLogo";
-import { LAST_CONTENT_UPDATE, VERITA_PHOTOS } from "@/data/mockData";
-
-const CORRECTION_LOG = [
-  {
-    tanggal: "13 Desember 2026",
-    bagian: "Silabus & Bank Soal UKP Tingkat B",
-    ringkasan:
-      "Penyelarasan seluruh cakupan ujian dengan PMK Nomor 55 Tahun 2026 (100 soal pilihan ganda, 180 menit, passing grade 60, tanpa materi Kode Etik Profesi di ujian BPPK).",
-    rujukan: "PMK Nomor 55 Tahun 2026",
-  },
-  {
-    tanggal: "13 Desember 2026",
-    bagian: "Soal PPN & PPh Pasal 21",
-    ringkasan:
-      "Pencantuman dasar hukum PMK Nomor 131 Tahun 2024 untuk penghitungan DPP Nilai Lain 11/12 PPN serta PP Nomor 58 Tahun 2023 dan PMK Nomor 168 Tahun 2023 untuk TER PPh Pasal 21.",
-    rujukan: "PMK 131/2024 · PP 58/2023 · PMK 168/2023",
-  },
-];
+import { SectionHeading, VeritaQualityStamp } from "@/components/VeritaLogo";
+import { CORRECTION_LOG, LAST_CONTENT_UPDATE, VERITA_PHOTOS } from "@/data/mockData";
 
 export default function KoreksiPage() {
   return (
@@ -37,7 +20,7 @@ export default function KoreksiPage() {
           Kembali ke Beranda
         </Link>
 
-        <div className="mt-4 grid gap-6 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
+        <div className="mt-4 grid gap-6 border border-[#0E1F3A]/20 bg-[#EEF1F5] p-5 lg:grid-cols-12 lg:items-center lg:p-6">
           <div className="lg:col-span-7">
             <SectionHeading
               as="h1"
@@ -45,16 +28,22 @@ export default function KoreksiPage() {
               title="Halaman Koreksi Terbuka"
               description="Kebenaran adalah cita-cita yang dikejar setiap hari. Apabila Anda menemukan kekeliruan pasal, perubahan peraturan terbaru, atau kesalahan hitung pada modul dan soal Verita Indonesia, silakan laporkan agar segera kami perbaiki secara terbuka."
             />
+            <div className="mt-4">
+              <VeritaQualityStamp
+                dasar="Regulasi Publik UU · PP · PMK"
+                pembaruan={LAST_CONTENT_UPDATE}
+              />
+            </div>
           </div>
-          <div className="verita-photo-frame aspect-[16/10] w-full rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
+          <div className="verita-duotone-frame aspect-[16/10] w-full border border-[#0E1F3A]/20 lg:col-span-5">
             <Image
               src={VERITA_PHOTOS.riset}
-              alt="Peneliti Verita Indonesia menelaah grafik analisis data, buku referensi, dan catatan regulasi perpajakan"
+              alt="Peneliti Verita Indonesia mencatat telaah regulasi perpajakan"
               fill
               priority
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="verita-photo object-cover object-[50%_18%]"
+              className="verita-duotone-img object-cover object-[50%_20%]"
             />
           </div>
         </div>

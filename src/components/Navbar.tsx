@@ -102,22 +102,22 @@ export function Navbar() {
           className="hidden items-center gap-6 text-sm font-medium text-[#0E1F3A] lg:flex"
         >
           <Link
-            href="/#akademi"
+            href="/bank-soal"
             className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
-            Akademi
+            Try Out &amp; Soal
           </Link>
           <Link
             href="/materi"
             className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
-            Pustaka
+            Modul Bacaan
           </Link>
           <Link
-            href="/tryout/mini-gratis"
+            href="/kelas-live"
             className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
-            Mini TO
+            Kelas Live
           </Link>
           <Link
             href="/dashboard"
@@ -134,7 +134,7 @@ export function Navbar() {
           {isStaff && (
             <Link
               href="/admin"
-              className="rounded border border-[#2F5D8C] bg-[#EEF1F5] px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A] transition-colors duration-150 hover:bg-[#0E1F3A] hover:text-[#FAF9F6]"
+              className="rounded-[2px] border border-[#2F5D8C] bg-[#EEF1F5] px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A] transition-colors duration-150 hover:bg-[#0E1F3A] hover:text-[#FAF9F6]"
             >
               Admin
             </Link>
@@ -203,37 +203,37 @@ export function Navbar() {
         >
           <div className="flex flex-col gap-1 text-sm font-medium text-[#0E1F3A]">
             <Link
-              href="/#akademi"
+              href="/bank-soal"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+              className="flex min-h-[44px] items-center rounded-[2px] px-2 hover:bg-[#EEF1F5]"
             >
-              Verita Akademi
+              Try Out &amp; Bank Soal
             </Link>
             <Link
               href="/materi"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+              className="flex min-h-[44px] items-center rounded-[2px] px-2 hover:bg-[#EEF1F5]"
             >
-              Verita Pustaka (Materi)
+              Modul Bacaan (Verita Pustaka)
             </Link>
             <Link
-              href="/tryout/mini-gratis"
+              href="/kelas-live"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+              className="flex min-h-[44px] items-center rounded-[2px] px-2 hover:bg-[#EEF1F5]"
             >
-              Mini Try Out Gratis
+              Kelas Live (Kelas Pacioli)
             </Link>
             <Link
               href="/dashboard"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+              className="flex min-h-[44px] items-center rounded-[2px] px-2 hover:bg-[#EEF1F5]"
             >
               Dashboard Peserta
             </Link>
             <Link
               href="/koreksi"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+              className="flex min-h-[44px] items-center rounded-[2px] px-2 hover:bg-[#EEF1F5]"
             >
               Halaman Koreksi Terbuka
             </Link>

@@ -38,7 +38,9 @@ interface RemoteTryout {
 export default function DashboardPage() {
   const [user, setUser] = useState<DashboardUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const [hasPaidPackage, setHasPaidPackage] = useState(false);
+  const [hasTryoutAccess, setHasTryoutAccess] = useState(false);
+  const [hasModulAccess, setHasModulAccess] = useState(false);
+  const [hasLiveAccess, setHasLiveAccess] = useState(false);
   const [remoteTryouts, setRemoteTryouts] = useState<RemoteTryout[]>([]);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function DashboardPage() {
               .maybeSingle(),
             supabase
               .from("enrollments")
-              .select("status, berakhir, packages(nama)")
+              .select("status, berakhir, packages(slug, nama)")
               .eq("user_id", sbUser.id)
               .eq("status", "aktif")
               .gt("berakhir", new Date().toISOString())
@@ -72,12 +74,25 @@ export default function DashboardPage() {
               .maybeSingle(),
           ]);
 
-          const pkgData = enrollment?.packages as unknown as { nama?: string } | null;
+          const pkgData = enrollment?.packages as unknown as {
+            slug?: string;
+            nama?: string;
+          } | null;
           const activePkgName = pkgData?.nama;
+          const activePkgSlug = pkgData?.slug || "";
           const isStaff = profile?.role === "admin" || profile?.role === "pengajar";
-          const isPaid = Boolean(activePkgName) || isStaff;
+          const canTryout = Boolean(activePkgName) || isStaff;
+          const canModul =
+            isStaff ||
+            ["kelas-smith", "kelas-pacioli", "kelas-intensif", "bank-soal-to"].includes(
+              activePkgSlug
+            );
+          const canLive =
+            isStaff || ["kelas-pacioli", "kelas-intensif"].includes(activePkgSlug);
 
-          setHasPaidPackage(isPaid);
+          setHasTryoutAccess(canTryout);
+          setHasModulAccess(canModul);
+          setHasLiveAccess(canLive);
           setUser({
             nama:
               profile?.nama ||
@@ -132,19 +147,26 @@ export default function DashboardPage() {
               </p>
             </div>
             {user ? (
-              hasPaidPackage ? (
+              hasLiveAccess ? (
+                <Link
+                  href="/kelas-live"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#0E1F3A] transition-[transform,background-color] duration-150 hover:bg-[#FAF9F6] active:scale-[0.98]"
+                >
+                  Buka Kelas Live
+                </Link>
+              ) : hasModulAccess ? (
                 <Link
                   href="/materi"
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#0E1F3A] transition-[transform,background-color] duration-150 hover:bg-[#FAF9F6] active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#0E1F3A] transition-[transform,background-color] duration-150 hover:bg-[#FAF9F6] active:scale-[0.98]"
                 >
-                  Buka Verita Pustaka
+                  Buka Modul Bacaan
                 </Link>
               ) : (
                 <Link
-                  href="/paket?pilih=kelas-intensif"
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#0E1F3A] transition-[transform,background-color] duration-150 hover:bg-[#FAF9F6] active:scale-[0.98]"
+                  href="/paket?pilih=kelas-pacioli"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#0E1F3A] transition-[transform,background-color] duration-150 hover:bg-[#FAF9F6] active:scale-[0.98]"
                 >
-                  Daftar Kelas Intensif
+                  Daftar Kelas Pacioli
                 </Link>
               )
             ) : (
@@ -186,21 +208,21 @@ export default function DashboardPage() {
           </Link>
 
           <Link
-            href={hasPaidPackage ? "/materi" : "/paket?pilih=bank-soal-to"}
-            className="group rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5 transition-colors duration-150 hover:border-[#2F5D8C]"
+            href={hasTryoutAccess ? "/bank-soal" : "/paket?pilih=tryout-only"}
+            className="group border border-[#0E1F3A]/20 bg-[#FAF9F6] p-5 transition-colors duration-150 hover:border-[#2F5D8C]"
           >
             <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded bg-[#EEF1F5] text-[#2F5D8C]">
+              <div className="flex h-10 w-10 items-center justify-center bg-[#EEF1F5] text-[#2F5D8C]">
                 <Trophy className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
               </div>
-              {hasPaidPackage ? (
-                <span className="rounded bg-[#2F5D8C] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#FAF9F6]">
+              {hasTryoutAccess ? (
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#2F5D8C]">
                   Terbuka
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded bg-[#EEF1F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#4A5568]">
-                  <Lock className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" /> Paket
-                  Akademi
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4A5568]">
+                  <Lock className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" /> Tingkat
+                  01+
                 </span>
               )}
             </div>
@@ -211,7 +233,7 @@ export default function DashboardPage() {
               100 soal pilihan ganda · 180 menit · Simulasi CAT berstandar PMK 55/2026
             </p>
             <span className="mt-3 inline-block text-xs font-bold uppercase tracking-[0.08em] text-[#2F5D8C] group-hover:text-[#0E1F3A]">
-              {hasPaidPackage ? "Akses paket aktif" : "Aktifkan paket"}
+              {hasTryoutAccess ? "Akses paket aktif" : "Aktifkan Ruang Latih"}
             </span>
           </Link>
 
@@ -320,21 +342,28 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 self-end sm:self-center">
-                  {hasPaidPackage ? (
+                  {hasLiveAccess ? (
                     <Link
-                      href="/materi"
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded bg-[#2F5D8C] px-3 py-1.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#0E1F3A]"
+                      href="/kelas-live"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] bg-[#2F5D8C] px-3 py-1.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#0E1F3A]"
                     >
                       <PlayCircle className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                      Buka Modul
+                      Buka Kelas Live
+                    </Link>
+                  ) : hasModulAccess ? (
+                    <Link
+                      href="/materi"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 py-1.5 text-xs font-bold text-[#0E1F3A] hover:border-[#2F5D8C]"
+                    >
+                      Buka Modul Saja
                     </Link>
                   ) : (
                     <>
-                      <span className="inline-flex items-center gap-1 rounded border border-[#0E1F3A]/15 px-3 py-1.5 text-xs font-medium text-[#4A5568]">
+                      <span className="inline-flex items-center gap-1 border border-[#0E1F3A]/15 px-3 py-1.5 text-xs font-medium text-[#4A5568]">
                         <PlayCircle className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                        Rekaman &amp; PDF
+                        Kelas Pacioli
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded bg-[#EEF1F5] px-3 py-1.5 text-xs font-semibold text-[#4A5568]">
+                      <span className="inline-flex items-center gap-1 bg-[#EEF1F5] px-3 py-1.5 text-xs font-semibold text-[#4A5568]">
                         <Lock className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
                         Terkunci
                       </span>
