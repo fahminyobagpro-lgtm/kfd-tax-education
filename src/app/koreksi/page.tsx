@@ -4,7 +4,7 @@ import { ArrowLeft, Mail, BookOpen, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/VeritaLogo";
-import { LAST_CONTENT_UPDATE } from "@/data/mockData";
+import { LAST_CONTENT_UPDATE, VERITA_PHOTOS } from "@/data/mockData";
 
 const CORRECTION_LOG = [
   {
@@ -46,14 +46,15 @@ export default function KoreksiPage() {
               description="Kebenaran adalah cita-cita yang dikejar setiap hari. Apabila Anda menemukan kekeliruan pasal, perubahan peraturan terbaru, atau kesalahan hitung pada modul dan soal Verita Indonesia, silakan laporkan agar segera kami perbaiki secara terbuka."
             />
           </div>
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-[#0E1F3A]/15 lg:col-span-5">
+          <div className="verita-photo-frame aspect-[16/10] w-full rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
             <Image
-              src="/images/verita-riset.jpg"
-              alt="Peneliti Verita Indonesia menelaah buku regulasi dan literatur perpajakan"
+              src={VERITA_PHOTOS.riset}
+              alt="Peneliti Verita Indonesia menelaah grafik analisis data, buku referensi, dan catatan regulasi perpajakan"
               fill
               priority
+              placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-top"
+              className="verita-photo object-cover object-[50%_18%]"
             />
           </div>
         </div>

@@ -20,6 +20,7 @@ import {
   LAST_CONTENT_UPDATE,
   SYLLABUS_BATCH_1,
   VERITA_ECOSYSTEM,
+  VERITA_PHOTOS,
 } from "@/data/mockData";
 
 export default function HomePage() {
@@ -188,13 +189,14 @@ export default function HomePage() {
                 const isActive = item.status === "Aktif" && item.href;
                 const cardInner = (
                   <>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF1F5]">
+                    <div className="verita-photo-frame aspect-[16/10] w-full bg-[#EEF1F5]">
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
                         fill
-                        sizes="(max-width: 640px) 82vw, 360px"
-                        className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        placeholder="blur"
+                        sizes="(max-width: 640px) 78vw, 340px"
+                        className={`verita-photo object-cover ${item.imagePosition} transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
@@ -274,13 +276,14 @@ export default function HomePage() {
           <RevealSection>
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="overflow-hidden rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <div className="verita-photo-frame aspect-[16/10] w-full bg-[#EEF1F5]">
                   <Image
-                    src="/images/verita-diskusi.jpg"
-                    alt="Kelompok kecil profesional Indonesia berdiskusi studi kasus perpajakan di Verita Indonesia"
+                    src={VERITA_PHOTOS.diskusi}
+                    alt="Kelompok praktisi berdiskusi menelaah dokumen cetak dan studi kasus perpajakan di ruang rapat Verita Indonesia"
                     fill
+                    placeholder="blur"
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-top"
+                    className="verita-photo object-cover object-[50%_20%]"
                   />
                 </div>
                 <div className="p-6">

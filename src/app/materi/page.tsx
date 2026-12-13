@@ -14,7 +14,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
-import { LAST_CONTENT_UPDATE } from "@/data/mockData";
+import { LAST_CONTENT_UPDATE, VERITA_PHOTOS } from "@/data/mockData";
 
 interface SessionItem {
   id: string;
@@ -118,14 +118,15 @@ export default function MateriPage() {
               </Link>
             </p>
           </div>
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-[#0E1F3A]/15 lg:col-span-5">
+          <div className="verita-photo-frame aspect-[16/10] w-full rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] lg:col-span-5">
             <Image
-              src="/images/verita-mengajar.jpg"
-              alt="Pengajar Verita Indonesia menjelaskan skema perpajakan dan akuntansi pada sesi kelas"
+              src={VERITA_PHOTOS.mengajar}
+              alt="Pengajar Verita Indonesia memaparkan skema perpajakan dan akuntansi di depan layar kelas kepada peserta"
               fill
               priority
+              placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-top"
+              className="verita-photo object-cover object-[50%_38%]"
             />
           </div>
         </div>

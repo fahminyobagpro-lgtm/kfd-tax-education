@@ -128,6 +128,31 @@
   display: none;
 }
 
+/* Penyelarasan tone editorial Verita pada foto stok agar menyatu dengan palet Navy/Kertas */
+.verita-photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.verita-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 31, 58, 0.05) 0%,
+    rgba(14, 31, 58, 0.14) 100%
+  );
+  mix-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px rgba(14, 31, 58, 0.1);
+}
+
+.verita-photo {
+  filter: saturate(0.86) contrast(1.03) brightness(0.99);
+}
+
 /* Composite-only entrance reveal (transform + opacity) */
 .verita-reveal {
   opacity: 0;

@@ -1,4 +1,19 @@
+import type { StaticImageData } from "next/image";
+import veritaBelajarImg from "../../public/images/verita-belajar.jpg";
+import veritaMengajarImg from "../../public/images/verita-mengajar.jpg";
+import veritaDiskusiImg from "../../public/images/verita-diskusi.jpg";
+import veritaRisetImg from "../../public/images/verita-riset.jpg";
+import veritaAlurPajakImg from "../../public/images/verita-alur-pajak.jpg";
+
 export const LAST_CONTENT_UPDATE = "13 Desember 2026";
+
+export const VERITA_PHOTOS = {
+  belajar: veritaBelajarImg,
+  mengajar: veritaMengajarImg,
+  diskusi: veritaDiskusiImg,
+  riset: veritaRisetImg,
+  alurPajak: veritaAlurPajakImg,
+} as const;
 
 export interface SyllabusSession {
   sesi: number;
@@ -45,8 +60,9 @@ export interface EcosystemPillar {
   peran: string;
   status: "Aktif" | "Segera Hadir";
   href?: string;
-  image: string;
+  image: StaticImageData;
   imageAlt: string;
+  imagePosition: string;
   tag: string;
 }
 
@@ -58,9 +74,10 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
       "Kelas persiapan Uji Kompetensi Perpajakan (UKP), latihan bank soal, dan simulasi CAT/CBT terstruktur.",
     status: "Aktif",
     href: "/dashboard",
-    image: "/images/verita-belajar.jpg",
+    image: veritaBelajarImg,
     imageAlt:
-      "Peserta Verita Indonesia tekun mempelajari modul cetak perpajakan bersama catatan dan kalkulator",
+      "Peserta Verita Indonesia tekun belajar dan mengerjakan latihan dengan laptop serta buku catatan di ruang kerja",
+    imagePosition: "object-[50%_20%]",
   },
   {
     nama: "Verita Pustaka",
@@ -69,9 +86,10 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
       "Modul PDF berlisensi, ringkasan regulasi publik, dan rekaman sesi dengan tanggal pembaruan yang jelas.",
     status: "Aktif",
     href: "/materi",
-    image: "/images/verita-mengajar.jpg",
+    image: veritaMengajarImg,
     imageAlt:
-      "Pengajar Verita Indonesia menjelaskan alur pembukuan dan perpajakan di depan papan presentasi",
+      "Pengajar Verita Indonesia memaparkan materi di depan layar presentasi kepada peserta pelatihan",
+    imagePosition: "object-[50%_38%]",
   },
   {
     nama: "Verita Media",
@@ -79,9 +97,10 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     peran:
       "Artikel pembahasan regulasi, tanya jawab terkurasi (FAQ), dan ruang diskusi terbuka bagi praktisi.",
     status: "Segera Hadir",
-    image: "/images/verita-diskusi.jpg",
+    image: veritaDiskusiImg,
     imageAlt:
-      "Kelompok kecil praktisi berdiskusi aktif membahas studi kasus akuntansi dan perpajakan",
+      "Kelompok kecil praktisi berdiskusi menelaah dokumen cetak dan grafik studi kasus di ruang rapat",
+    imagePosition: "object-[50%_20%]",
   },
   {
     nama: "Verita Riset",
@@ -89,9 +108,10 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     peran:
       "Kajian perubahan kebijakan perpajakan, akuntansi, dan ekonomi berbasis data publik dan literatur.",
     status: "Segera Hadir",
-    image: "/images/verita-riset.jpg",
+    image: veritaRisetImg,
     imageAlt:
-      "Peneliti Verita Indonesia menelaah buku regulasi, literatur perpajakan, dan tabel data",
+      "Peneliti Verita Indonesia menelaah grafik data ekonomi, buku referensi, dan catatan kajian di meja kerja",
+    imagePosition: "object-[50%_18%]",
   },
   {
     nama: "Verita Alat",
@@ -99,9 +119,10 @@ export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
     peran:
       "Kalkulator penghitungan PPh Pasal 21 (TER), PPh Badan, dan kertas kerja simulasi rekonsiliasi fiskal.",
     status: "Segera Hadir",
-    image: "/images/verita-belajar.jpg",
+    image: veritaAlurPajakImg,
     imageAlt:
-      "Meja kerja akuntansi dengan kalkulator dan catatan hitung perpajakan Verita Indonesia",
+      "Ilustrasi pemetaan diagram alur penghitungan pajak dan akuntansi di papan kaca ruang kerja",
+    imagePosition: "object-center",
   },
 ];
 
