@@ -17,7 +17,12 @@ import {
   BookOpen,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { MINI_TO_QUESTIONS, ANON_LEADERBOARD } from "@/data/mockData";
+import { VeritaQualityStamp } from "@/components/VeritaLogo";
+import {
+  LAST_CONTENT_UPDATE,
+  MINI_TO_QUESTIONS,
+  ANON_LEADERBOARD,
+} from "@/data/mockData";
 
 const DURATION_SECONDS = 18 * 60;
 const PASSING_GRADE = 60;
@@ -41,7 +46,7 @@ export default function MiniTryOutPage() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [remainingSec, setRemainingSec] = useState(DURATION_SECONDS);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
-  const [adminUnlockPembahasan, setAdminUnlockPembahasan] = useState(false);
+  const [adminUnlockPembahasan, setAdminUnlockPembahasan] = useState(true);
 
   useEffect(() => {
     try {
@@ -131,6 +136,8 @@ export default function MiniTryOutPage() {
   }
 
   function selectAnswer(questionId: string, choice: Choice) {
+    // Kunci jawaban setelah dipilih pada Mini TO Gratis agar skor tetap jujur saat pembahasan langsung tampil
+    if (answers[questionId]) return;
     const updated = { ...answers, [questionId]: choice };
     setAnswers(updated);
     if (startedAt) {
@@ -243,14 +250,16 @@ export default function MiniTryOutPage() {
               </div>
             </dl>
 
-            <div className="mt-6 rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-4 text-xs text-[#0E1F3A] space-y-1">
-              <p className="font-bold">Ketentuan Try Out:</p>
+            <div className="mt-6 border border-[#0E1F3A]/15 border-l-4 border-l-[#C9A227] bg-[#EEF1F5] p-4 text-xs text-[#0E1F3A] space-y-1">
+              <p className="font-bold">Ketentuan Mini Try Out Gratis:</p>
               <ul className="list-disc pl-4 space-y-1 text-[#4A5568]">
-                <li>Tidak ada pengurangan nilai untuk jawaban salah atau kosong.</li>
-                <li>Ranking ditampilkan secara anonim.</li>
                 <li>
-                  Pembahasan tidak langsung muncul setelah selesai (dibuka setelah periode
-                  Try Out ditutup oleh admin).
+                  Begitu Anda memilih jawaban, status <strong className="text-[#0E1F3A]">Benar / Belum Tepat</strong> beserta{" "}
+                  <strong className="text-[#0E1F3A]">ringkasan materi dan dasar hukumnya</strong> langsung muncul.
+                </li>
+                <li>Jawaban per soal terkunci setelah dipilih agar evaluasi skor tetap objektif (salah = 0).</li>
+                <li>
+                  Pada Full Try Out berbayar, pembahasan baru dibuka setelah periode ujian ditutup untuk menjaga keadilan peserta.
                 </li>
               </ul>
             </div>
@@ -335,26 +344,39 @@ export default function MiniTryOutPage() {
 
                 <div className="mt-6 space-y-3" role="radiogroup" aria-label="Pilihan jawaban">
                   {(["A", "B", "C", "D"] as Choice[]).map((key) => {
-                    const selected = answers[currentQ.id] === key;
+                    const userChoice = answers[currentQ.id];
+                    const hasAnswered = Boolean(userChoice);
+                    const selected = userChoice === key;
+                    const isKeyChoice = key === currentQ.kunci;
+
+                    let cardStyle =
+                      "border-[#0E1F3A]/15 bg-[#FAF9F6] hover:border-[#2F5D8C] hover:bg-[#EEF1F5]/60";
+                    let badgeStyle = "bg-[#EEF1F5] text-[#2F5D8C]";
+
+                    if (hasAnswered) {
+                      if (isKeyChoice) {
+                        cardStyle = "border-2 border-[#2F5D8C] bg-[#EEF1F5]";
+                        badgeStyle = "bg-[#2F5D8C] text-[#FAF9F6]";
+                      } else if (selected && !isKeyChoice) {
+                        cardStyle = "border-2 border-[#C9A227] bg-[#EEF1F5]/70";
+                        badgeStyle = "bg-[#C9A227] text-[#0E1F3A]";
+                      } else {
+                        cardStyle = "border-[#0E1F3A]/12 bg-[#FAF9F6] opacity-75";
+                      }
+                    }
+
                     return (
                       <button
                         key={key}
                         type="button"
                         role="radio"
                         aria-checked={selected}
+                        disabled={hasAnswered}
                         onClick={() => selectAnswer(currentQ.id, key)}
-                        className={`flex min-h-[52px] w-full items-start gap-3.5 rounded border p-4 text-left text-sm transition-colors duration-150 ${
-                          selected
-                            ? "border-2 border-[#0E1F3A] bg-[#EEF1F5]"
-                            : "border-[#0E1F3A]/15 bg-[#FAF9F6] hover:border-[#2F5D8C] hover:bg-[#EEF1F5]/60"
-                        }`}
+                        className={`flex min-h-[52px] w-full items-start gap-3.5 rounded-[2px] border p-4 text-left text-sm transition-colors duration-150 ${cardStyle}`}
                       >
                         <span
-                          className={`verita-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded text-xs font-bold ${
-                            selected
-                              ? "bg-[#0E1F3A] text-[#FAF9F6]"
-                              : "bg-[#EEF1F5] text-[#2F5D8C]"
-                          }`}
+                          className={`verita-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] text-xs font-bold ${badgeStyle}`}
                         >
                           {key}
                         </span>
@@ -365,6 +387,59 @@ export default function MiniTryOutPage() {
                     );
                   })}
                 </div>
+
+                {/* FEEDBACK LANGSUNG & RINGKASAN MATERI (KHUSUS MINI TO GRATIS) */}
+                {answers[currentQ.id] && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`mt-5 border border-[#0E1F3A]/20 border-l-4 bg-[#EEF1F5] p-4 sm:p-5 ${
+                      answers[currentQ.id] === currentQ.kunci
+                        ? "border-l-[#2F5D8C]"
+                        : "border-l-[#C9A227]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0E1F3A]/12 pb-2.5">
+                      <p className="inline-flex items-center gap-2 text-sm font-bold text-[#0E1F3A]">
+                        {answers[currentQ.id] === currentQ.kunci ? (
+                          <>
+                            <CheckCircle2
+                              className="h-4 w-4 text-[#2F5D8C]"
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                            <span>Jawaban Benar ({currentQ.kunci})</span>
+                          </>
+                        ) : (
+                          <>
+                            <XCircle
+                              className="h-4 w-4 text-[#0E1F3A]"
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              Jawaban Belum Tepat · Jawaban Benar: {currentQ.kunci}
+                            </span>
+                          </>
+                        )}
+                      </p>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#2F5D8C]">
+                        Ringkasan Materi
+                      </span>
+                    </div>
+
+                    <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-[#0E1F3A]">
+                      {currentQ.pembahasan}
+                    </p>
+
+                    <div className="mt-3.5">
+                      <VeritaQualityStamp
+                        dasar={currentQ.dasarHukum}
+                        pembaruan={LAST_CONTENT_UPDATE}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-2.5 border-t border-[#0E1F3A]/10 pt-5 sm:flex sm:items-center sm:justify-between">
@@ -509,10 +584,10 @@ export default function MiniTryOutPage() {
                   Ulangi Simulasi
                 </button>
                 <Link
-                  href="/paket?pilih=kelas-intensif"
-                  className="inline-flex min-h-[44px] items-center rounded bg-[#C9A227] px-5 py-2.5 text-xs font-bold text-[#0E1F3A] hover:bg-[#FAF9F6]"
+                  href="/paket?pilih=kelas-pacioli"
+                  className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C9A227] px-5 py-2.5 text-xs font-bold text-[#0E1F3A] hover:bg-[#FAF9F6]"
                 >
-                  Daftar Verita Akademi
+                  Daftar Kelas Pacioli
                 </Link>
               </div>
             </div>
