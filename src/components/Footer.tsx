@@ -1,75 +1,110 @@
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
+import { VeritaLogo, LedgerPatternStrip } from "@/components/VeritaLogo";
+import { LAST_CONTENT_UPDATE } from "@/data/mockData";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#0B1F3A] text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-2.5 text-white">
-            <GraduationCap className="h-6 w-6 text-emerald-400" aria-hidden="true" />
-            <span className="text-lg font-bold">KFD Tax Education</span>
-          </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            Platform persiapan Uji Kompetensi Perpajakan (UKP) berbasis kelas live dan
-            simulasi CAT/CBT 1:1 untuk staf pajak swasta, akuntan, dan masyarakat umum.
+    <footer className="bg-[#0E1F3A] text-[#EEF1F5]">
+      <LedgerPatternStrip className="border-b border-[#EEF1F5]/12" />
+
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <VeritaLogo variant="dark" />
+          <p className="mt-4 font-serif text-base font-semibold text-[#C9A227]">
+            Mengejar yang benar, setiap hari.
+          </p>
+          <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-[#EEF1F5]/85">
+            Ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi. Disusun
+            dengan standar yang menuntut dan pendampingan yang menuntun.
+          </p>
+          <p className="mt-4 text-xs text-[#EEF1F5]/80">
+            <a href="mailto:halo@verita.id" className="underline underline-offset-2 hover:text-[#C9A227]">
+              halo@verita.id
+            </a>{" "}
+            · verita.id
           </p>
         </div>
 
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-white">
-            Navigasi
+        <div className="lg:col-span-3">
+          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#C9A227]">
+            Ekosistem &amp; Navigasi
           </h2>
           <ul className="mt-3 space-y-1 text-sm">
             <li>
               <Link
-                href="/#silabus"
-                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
+                href="/#akademi"
+                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
-                Silabus UKP Tingkat B
+                Verita Akademi (UKP)
               </Link>
             </li>
             <li>
               <Link
-                href="/#paket"
-                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
+                href="/materi"
+                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
-                Paket &amp; Harga
+                Verita Pustaka (Modul)
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/bank-soal"
+                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
+              >
+                Bank Soal per Topik
               </Link>
             </li>
             <li>
               <Link
                 href="/tryout/mini-gratis"
-                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
+                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
                 Simulasi Mini TO Gratis
               </Link>
             </li>
             <li>
               <Link
-                href="/dashboard"
-                className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
+                href="/koreksi"
+                className="inline-flex min-h-[44px] items-center font-semibold transition-colors duration-150 hover:text-[#C9A227] lg:min-h-0 lg:py-1"
               >
-                Dashboard Peserta
+                Halaman Koreksi Terbuka
               </Link>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-white">
-            Disclaimer
+        <div className="lg:col-span-5">
+          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#C9A227]">
+            Janji Verita &amp; Independensi
           </h2>
-          <p className="mt-3 text-xs leading-relaxed text-slate-300">
-            KFD Tax Education adalah platform bimbingan belajar independen dan tidak
-            berafiliasi dengan Kementerian Keuangan, BPPK, maupun DJP. Seluruh materi
-            dan soal latihan disusun secara mandiri berdasarkan peraturan perpajakan
-            yang berlaku untuk publik.
-          </p>
+          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#EEF1F5]/85">
+            <li>
+              Setiap materi dan soal mencantumkan sumber regulasi publik (UU, PP, PMK,
+              PER) serta literatur akademis yang berlaku.
+            </li>
+            <li>
+              Pembaruan kurikulum terakhir:{" "}
+              <strong className="text-[#FAF9F6]">{LAST_CONTENT_UPDATE}</strong>. Temukan
+              kekeliruan? Laporkan melalui{" "}
+              <Link
+                href="/koreksi"
+                className="font-semibold text-[#C9A227] underline underline-offset-2"
+              >
+                Halaman Koreksi Terbuka
+              </Link>
+              .
+            </li>
+            <li>
+              Verita adalah lembaga edukasi independen. Verita tidak berafiliasi dengan
+              DJP maupun Kementerian Keuangan, dan tidak pernah mengklaim akses atau
+              informasi internal instansi.
+            </li>
+          </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-slate-300">
-        © 2026 KFD Tax Education. All rights reserved.
+
+      <div className="border-t border-[#EEF1F5]/12 py-4 text-center text-xs text-[#EEF1F5]/75">
+        © 2026 Verita (verita.id). Seluruh hak cipta dilindungi.
       </div>
     </footer>
   );

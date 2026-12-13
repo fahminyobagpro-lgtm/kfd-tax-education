@@ -21,7 +21,7 @@ import { MINI_TO_QUESTIONS, ANON_LEADERBOARD } from "@/data/mockData";
 
 const DURATION_SECONDS = 18 * 60;
 const PASSING_GRADE = 60;
-const STORAGE_KEY = "kfd_mini_to_state_v1";
+const STORAGE_KEY = "verita_mini_to_state_v1";
 
 type Choice = "A" | "B" | "C" | "D";
 
@@ -180,7 +180,7 @@ export default function MiniTryOutPage() {
 
     const leaderboard = [
       ...ANON_LEADERBOARD.map((x) => ({ ...x, isYou: false })),
-      { code: "Peserta #A7F3 (Kamu)", skor, durasiMenit, isYou: true },
+      { code: "Peserta #V7F3 (Kamu)", skor, durasiMenit, isYou: true },
     ].sort((a, b) => b.skor - a.skor || a.durasiMenit - b.durasiMenit);
 
     return { correct, skor, lulus, byTopic, leaderboard };
@@ -196,60 +196,61 @@ export default function MiniTryOutPage() {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#0E1F3A] flex flex-col">
       <Navbar />
 
       {/* PHASE 1: INTRO */}
       {phase === "intro" && (
-        <main id="main-content" className="mx-auto max-w-3xl px-4 py-10 sm:px-6 w-full">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Simulasi CAT/CBT · UKP Tingkat B
+        <main id="main-content" className="mx-auto max-w-3xl px-5 py-10 w-full">
+          <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 sm:p-9">
+            <span className="verita-gold-rule" aria-hidden="true" />
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
+              Verita Akademi · Simulasi CAT UKP Tingkat B
             </p>
-            <h1 className="mt-2 text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">
-              Mini Try Out Gratis KFD Tax Education
+            <h1 className="mt-1.5 font-serif text-2xl font-bold text-[#0E1F3A] sm:text-3xl">
+              Mini Try Out Gratis Verita
             </h1>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Rasakan pengalaman simulasi ujian berbasis komputer sesuai format resmi{" "}
-              <strong>PMK Nomor 55 Tahun 2026</strong>. Jawaban tersimpan otomatis dan
-              waktu terus berjalan meski halaman di-refresh.
+            <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#4A5568]">
+              Berat di latihan, ringan di ujian. Uji tempo pengerjaan Anda pada format
+              CAT sesuai <strong className="text-[#0E1F3A]">PMK Nomor 55 Tahun 2026</strong>.
+              Jawaban tersimpan otomatis dan waktu tetap berjalan meski halaman dimuat ulang.
             </p>
 
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-200">
-                <dt className="text-xs text-slate-600">Jumlah Soal</dt>
-                <dd className="mt-0.5 font-mono text-base font-bold text-[#0B1F3A]">
+              <div className="rounded border border-[#0E1F3A]/12 bg-[#EEF1F5] p-3.5">
+                <dt className="text-xs text-[#4A5568]">Jumlah Soal</dt>
+                <dd className="verita-tabular mt-0.5 text-base font-bold text-[#0E1F3A]">
                   10 Soal PG
                 </dd>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-200">
-                <dt className="text-xs text-slate-600">Durasi</dt>
-                <dd className="mt-0.5 font-mono text-base font-bold text-[#0B1F3A]">
+              <div className="rounded border border-[#0E1F3A]/12 bg-[#EEF1F5] p-3.5">
+                <dt className="text-xs text-[#4A5568]">Durasi</dt>
+                <dd className="verita-tabular mt-0.5 text-base font-bold text-[#0E1F3A]">
                   18 Menit
                 </dd>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-200">
-                <dt className="text-xs text-slate-600">Passing Grade</dt>
-                <dd className="mt-0.5 font-mono text-base font-bold text-emerald-700">
+              <div className="rounded border border-[#0E1F3A]/12 bg-[#EEF1F5] p-3.5">
+                <dt className="text-xs text-[#4A5568]">Passing Grade</dt>
+                <dd className="verita-tabular mt-0.5 text-base font-bold text-[#2F5D8C]">
                   60 / 100
                 </dd>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-200">
-                <dt className="text-xs text-slate-600">Penilaian</dt>
-                <dd className="mt-0.5 font-mono text-base font-bold text-[#0B1F3A]">
+              <div className="rounded border border-[#0E1F3A]/12 bg-[#EEF1F5] p-3.5">
+                <dt className="text-xs text-[#4A5568]">Penilaian</dt>
+                <dd className="verita-tabular mt-0.5 text-base font-bold text-[#0E1F3A]">
                   Salah = 0
                 </dd>
               </div>
             </dl>
 
-            <div className="mt-6 rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 space-y-1">
+            <div className="mt-6 rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-4 text-xs text-[#0E1F3A] space-y-1">
               <p className="font-bold">Ketentuan Try Out:</p>
-              <ul className="list-disc pl-4 space-y-1">
+              <ul className="list-disc pl-4 space-y-1 text-[#4A5568]">
                 <li>Tidak ada pengurangan nilai untuk jawaban salah atau kosong.</li>
                 <li>Ranking ditampilkan secara anonim.</li>
                 <li>
                   Pembahasan tidak langsung muncul setelah selesai (dibuka setelah periode
-                  Try Out ditutup oleh admin untuk menjaga kerahasiaan soal).
+                  Try Out ditutup oleh admin).
                 </li>
               </ul>
             </div>
@@ -258,13 +259,13 @@ export default function MiniTryOutPage() {
               <button
                 type="button"
                 onClick={startExam}
-                className="min-h-[48px] flex-1 rounded-xl bg-[#0B1F3A] py-3.5 text-sm font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#13325C] active:scale-[0.98]"
+                className="min-h-[48px] flex-1 rounded bg-[#0E1F3A] py-3.5 text-sm font-bold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#2F5D8C] active:scale-[0.98]"
               >
                 Mulai Kerjakan Sekarang
               </button>
               <Link
                 href="/dashboard"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 px-5 py-3.5 text-center text-sm font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50"
+                className="inline-flex min-h-[48px] items-center justify-center rounded border border-[#0E1F3A]/25 px-5 py-3.5 text-center text-sm font-semibold text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5]"
               >
                 Kembali
               </Link>
@@ -275,28 +276,27 @@ export default function MiniTryOutPage() {
 
       {/* PHASE 2: EXAM CBT */}
       {phase === "exam" && (
-        <main id="main-content" className="mx-auto max-w-6xl px-4 py-5 sm:px-6 w-full flex-1">
-          {/* STICKY TOP BAR EXAM (selalu terlihat saat scroll di mobile) */}
-          <div className="sticky top-[65px] z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur sm:px-5">
+        <main id="main-content" className="mx-auto max-w-6xl px-5 py-5 w-full flex-1">
+          <div className="sticky top-[68px] z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded border border-[#0E1F3A]/15 bg-[#FAF9F6]/95 px-4 py-3 backdrop-blur sm:px-5">
             <div>
-              <h1 className="text-xs font-bold text-slate-600">
+              <h1 className="font-serif text-sm font-bold text-[#0E1F3A]">
                 Mini Try Out UKP Tingkat B
               </h1>
-              <p className="text-sm font-bold text-[#0B1F3A]">
+              <p className="verita-tabular text-xs font-semibold text-[#4A5568]">
                 Soal {currentIdx + 1} dari {MINI_TO_QUESTIONS.length} ·{" "}
-                <span className="text-emerald-700">{currentQ.topik}</span>
+                <span className="text-[#2F5D8C]">{currentQ.topik}</span>
               </p>
             </div>
             <div className="flex items-center gap-2.5">
               <div
                 aria-label={`Sisa waktu ${formatTime(remainingSec)}`}
-                className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-sm font-bold ${
+                className={`verita-tabular flex min-h-[44px] items-center gap-1.5 rounded px-3.5 py-2 text-sm font-bold ${
                   remainingSec <= 180
-                    ? "bg-red-100 text-red-800"
-                    : "bg-[#0B1F3A] text-white"
+                    ? "bg-[#C9A227] text-[#0E1F3A]"
+                    : "bg-[#0E1F3A] text-[#FAF9F6]"
                 }`}
               >
-                <Clock className="h-4 w-4" aria-hidden="true" />
+                <Clock className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 {formatTime(remainingSec)}
               </div>
               <button
@@ -310,27 +310,26 @@ export default function MiniTryOutPage() {
                     handleSubmitExam();
                   }
                 }}
-                className="min-h-[44px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-emerald-800 active:scale-[0.98]"
+                className="min-h-[44px] rounded bg-[#2F5D8C] px-4 py-2 text-xs font-bold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#0E1F3A] active:scale-[0.98]"
               >
                 Kumpulkan
               </button>
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-4">
-            {/* QUESTION CARD */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-3 flex flex-col justify-between">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                  <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-800">
+                <div className="flex items-center justify-between gap-2 border-b border-[#0E1F3A]/10 pb-3">
+                  <span className="verita-tabular rounded bg-[#EEF1F5] px-2.5 py-1 text-xs font-bold text-[#2F5D8C]">
                     {currentQ.kode}
                   </span>
-                  <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
+                  <span className="rounded bg-[#EEF1F5] px-2.5 py-1 text-xs font-semibold text-[#4A5568]">
                     Tingkat: {currentQ.kesulitan}
                   </span>
                 </div>
 
-                <p className="mt-5 text-base leading-relaxed text-slate-900 font-medium">
+                <p className="mt-5 max-w-[70ch] text-base leading-relaxed text-[#0E1F3A] font-medium">
                   {currentQ.pertanyaan}
                 </p>
 
@@ -344,22 +343,22 @@ export default function MiniTryOutPage() {
                         role="radio"
                         aria-checked={selected}
                         onClick={() => selectAnswer(currentQ.id, key)}
-                        className={`flex min-h-[52px] w-full items-start gap-3.5 rounded-xl border p-4 text-left text-sm transition-colors duration-150 ${
+                        className={`flex min-h-[52px] w-full items-start gap-3.5 rounded border p-4 text-left text-sm transition-colors duration-150 ${
                           selected
-                            ? "border-[#0B1F3A] bg-[#0B1F3A]/5 ring-1 ring-[#0B1F3A]"
-                            : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                            ? "border-2 border-[#0E1F3A] bg-[#EEF1F5]"
+                            : "border-[#0E1F3A]/15 bg-[#FAF9F6] hover:border-[#2F5D8C] hover:bg-[#EEF1F5]/60"
                         }`}
                       >
                         <span
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
+                          className={`verita-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded text-xs font-bold ${
                             selected
-                              ? "bg-[#0B1F3A] text-white"
-                              : "bg-slate-100 text-slate-800"
+                              ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                              : "bg-[#EEF1F5] text-[#2F5D8C]"
                           }`}
                         >
                           {key}
                         </span>
-                        <span className="pt-0.5 leading-relaxed text-slate-900">
+                        <span className="pt-0.5 leading-relaxed text-[#0E1F3A]">
                           {currentQ.opsi[key]}
                         </span>
                       </button>
@@ -368,15 +367,14 @@ export default function MiniTryOutPage() {
                 </div>
               </div>
 
-              {/* BOTTOM NAV: RAPI DI MOBILE (2 KOLOM + FULL-WIDTH RAGU-RAGU) & FLEX DI DESKTOP */}
-              <div className="mt-8 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-5 sm:flex sm:items-center sm:justify-between">
+              <div className="mt-8 grid grid-cols-2 gap-2.5 border-t border-[#0E1F3A]/10 pt-5 sm:flex sm:items-center sm:justify-between">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-800 transition-colors duration-150 hover:bg-slate-50 disabled:opacity-40"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded border border-[#0E1F3A]/25 px-4 py-2.5 text-xs font-bold text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5] disabled:opacity-40"
                 >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   Sebelumnya
                 </button>
 
@@ -386,31 +384,32 @@ export default function MiniTryOutPage() {
                   onClick={() =>
                     setCurrentIdx((i) => Math.min(MINI_TO_QUESTIONS.length - 1, i + 1))
                   }
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#13325C] active:scale-[0.98] disabled:opacity-40 sm:order-3"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded bg-[#0E1F3A] px-4 py-2.5 text-xs font-bold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#2F5D8C] active:scale-[0.98] disabled:opacity-40 sm:order-3"
                 >
                   Selanjutnya
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => toggleDoubtful(currentQ.id)}
-                  className={`col-span-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-bold transition-colors duration-150 sm:order-2 sm:col-span-1 ${
+                  className={`col-span-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded border px-4 py-2.5 text-xs font-bold transition-colors duration-150 sm:order-2 sm:col-span-1 ${
                     doubtful[currentQ.id]
-                      ? "border-amber-500 bg-amber-100 text-amber-950"
-                      : "border-slate-300 text-slate-800 hover:bg-slate-50"
+                      ? "border-[#C9A227] bg-[#C9A227] text-[#0E1F3A]"
+                      : "border-[#0E1F3A]/25 text-[#0E1F3A] hover:bg-[#EEF1F5]"
                   }`}
                 >
-                  <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Flag className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                   {doubtful[currentQ.id] ? "Ditandai Ragu-Ragu" : "Tandai Ragu-Ragu"}
                 </button>
               </div>
             </div>
 
-            {/* NAVIGATION PANEL */}
-            <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm h-fit">
-              <h2 className="text-sm font-bold text-[#0B1F3A]">Navigasi Nomor Soal</h2>
-              <p className="mt-1 text-xs text-slate-600">
+            <aside className="rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5 lg:col-span-4 h-fit">
+              <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                Navigasi Nomor Soal
+              </h2>
+              <p className="verita-tabular mt-1 text-xs text-[#4A5568]">
                 Terjawab: {answeredCount} / {MINI_TO_QUESTIONS.length}
               </p>
 
@@ -420,11 +419,11 @@ export default function MiniTryOutPage() {
                   const isDoubt = Boolean(doubtful[q.id]);
                   const isCurrent = idx === currentIdx;
 
-                  let bgClass = "bg-slate-100 text-slate-700 border-slate-300";
+                  let bgClass = "bg-[#FAF9F6] text-[#0E1F3A] border-[#0E1F3A]/20";
                   if (isDoubt) {
-                    bgClass = "bg-amber-400 text-amber-950 border-amber-500";
+                    bgClass = "bg-[#C9A227] text-[#0E1F3A] border-[#C9A227]";
                   } else if (isAnswered) {
-                    bgClass = "bg-emerald-700 text-white border-emerald-800";
+                    bgClass = "bg-[#2F5D8C] text-[#FAF9F6] border-[#2F5D8C]";
                   }
 
                   return (
@@ -433,8 +432,8 @@ export default function MiniTryOutPage() {
                       type="button"
                       aria-label={`Soal nomor ${idx + 1}${isDoubt ? ", ragu-ragu" : isAnswered ? ", sudah dijawab" : ", belum dijawab"}`}
                       onClick={() => setCurrentIdx(idx)}
-                      className={`flex h-11 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-colors duration-150 ${bgClass} ${
-                        isCurrent ? "ring-2 ring-[#0B1F3A] ring-offset-1" : ""
+                      className={`verita-tabular flex h-11 items-center justify-center rounded border text-xs font-bold transition-colors duration-150 ${bgClass} ${
+                        isCurrent ? "ring-2 ring-[#0E1F3A] ring-offset-1" : ""
                       }`}
                     >
                       {idx + 1}
@@ -443,17 +442,17 @@ export default function MiniTryOutPage() {
                 })}
               </div>
 
-              <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <div className="mt-5 space-y-2 border-t border-[#0E1F3A]/12 pt-4 text-xs text-[#0E1F3A]">
                 <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 rounded bg-emerald-700" />
+                  <span className="h-3.5 w-3.5 rounded bg-[#2F5D8C]" />
                   <span>Sudah dijawab</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 rounded bg-amber-400" />
+                  <span className="h-3.5 w-3.5 rounded bg-[#C9A227]" />
                   <span>Ragu-ragu</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 rounded border border-slate-300 bg-slate-100" />
+                  <span className="h-3.5 w-3.5 rounded border border-[#0E1F3A]/25 bg-[#FAF9F6]" />
                   <span>Belum dijawab</span>
                 </div>
               </div>
@@ -462,67 +461,70 @@ export default function MiniTryOutPage() {
         </main>
       )}
 
-      {/* PHASE 3: RESULT */}
+      {/* PHASE 3: RESULT (SKOR DALAM KOTAK EMAS SESUAI PANDUAN VERITA) */}
       {phase === "result" && (
-        <main id="main-content" className="mx-auto max-w-5xl px-4 py-10 sm:px-6 w-full space-y-6">
-          {/* SCORE BANNER */}
-          <div className="rounded-2xl bg-[#0B1F3A] p-7 text-white shadow-sm">
+        <main id="main-content" className="mx-auto max-w-5xl px-5 py-10 w-full space-y-6">
+          <div className="rounded bg-[#0E1F3A] p-7 text-[#FAF9F6]">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold">
-                  {resultSummary.lulus ? (
-                    <>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-300">
-                        LULUS PASSING GRADE (≥ {PASSING_GRADE})
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <XCircle className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                      <span className="text-amber-300">
-                        BELUM MENCAPAI PASSING GRADE ({PASSING_GRADE})
-                      </span>
-                    </>
-                  )}
+              <div className="flex flex-wrap items-center gap-5">
+                <div className="rounded bg-[#C9A227] px-5 py-4 text-center text-[#0E1F3A]">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.14em]">
+                    Skor Akhir
+                  </span>
+                  <span className="verita-tabular mt-0.5 block font-serif text-3xl font-bold">
+                    {resultSummary.skor}
+                  </span>
                 </div>
-                <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-                  Skor Mini Try Out Anda:{" "}
-                  <span className="font-mono">{resultSummary.skor} / 100</span>
-                </h1>
-                <p className="mt-1 text-sm text-slate-300">
-                  Benar {resultSummary.correct} dari {MINI_TO_QUESTIONS.length} soal.
-                  Identitas anonim Anda di ranking:{" "}
-                  <strong className="font-mono text-white">Peserta #A7F3</strong>.
-                </p>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#C9A227]">
+                    {resultSummary.lulus ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                        <span>Lulus Passing Grade (≥ {PASSING_GRADE})</span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                        <span>Belum Mencapai Passing Grade ({PASSING_GRADE})</span>
+                      </>
+                    )}
+                  </div>
+                  <h1 className="mt-1.5 font-serif text-2xl font-bold">
+                    Hasil Mini Try Out Verita Akademi
+                  </h1>
+                  <p className="mt-1 text-sm text-[#EEF1F5]/85">
+                    Benar {resultSummary.correct} dari {MINI_TO_QUESTIONS.length} soal ·
+                    Kode anonim: <strong className="text-[#FAF9F6]">Peserta #V7F3</strong>
+                  </p>
+                </div>
               </div>
+
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={resetDemo}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition-colors duration-150 hover:bg-white/20"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#EEF1F5]/30 px-4 py-2.5 text-xs font-bold text-[#FAF9F6] transition-colors duration-150 hover:bg-[#2F5D8C]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Ulangi Demo
+                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                  Ulangi Simulasi
                 </button>
                 <Link
                   href="/paket?pilih=kelas-intensif"
-                  className="inline-flex min-h-[44px] items-center rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-[#0B1F3A] transition-[transform,background-color] duration-150 hover:bg-emerald-400 active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center rounded bg-[#C9A227] px-5 py-2.5 text-xs font-bold text-[#0E1F3A] hover:bg-[#FAF9F6]"
                 >
-                  Gabung Kelas Intensif
+                  Daftar Verita Akademi
                 </Link>
               </div>
             </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {/* ANALISIS PER TOPIK */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-[#0B1F3A]">
+            <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
+              <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                 Analisis Penguasaan per Topik
               </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Fokuskan belajar pada topik di bawah 60%.
+              <p className="mt-1 text-xs text-[#4A5568]">
+                Prioritaskan pendalaman pada topik di bawah 60%.
               </p>
               <div className="mt-5 space-y-4">
                 {Object.entries(resultSummary.byTopic).map(([topik, stat]) => {
@@ -531,28 +533,23 @@ export default function MiniTryOutPage() {
                   return (
                     <div key={topik}>
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-slate-800 flex items-center gap-1.5">
+                        <span className="text-[#0E1F3A] flex items-center gap-1.5">
                           {topik}
                           {weak && (
                             <AlertTriangle
-                              className="h-3.5 w-3.5 text-amber-600"
+                              className="h-3.5 w-3.5 text-[#0E1F3A]"
+                              strokeWidth={1.8}
                               aria-label="Perlu pendalaman"
                             />
                           )}
                         </span>
-                        <span
-                          className={`font-mono ${
-                            weak ? "text-amber-800" : "text-emerald-800"
-                          }`}
-                        >
+                        <span className="verita-tabular text-[#2F5D8C]">
                           {stat.benar}/{stat.total} ({pct}%)
                         </span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                      <div className="mt-1.5 h-2 w-full rounded bg-[#EEF1F5] overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${
-                            weak ? "bg-amber-500" : "bg-emerald-700"
-                          }`}
+                          className={`h-full ${weak ? "bg-[#C9A227]" : "bg-[#2F5D8C]"}`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -562,38 +559,37 @@ export default function MiniTryOutPage() {
               </div>
             </div>
 
-            {/* RANKING ANONIM */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-[#0B1F3A]">
+                  <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                     Ranking Anonim Angkatan
                   </h2>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1 text-xs text-[#4A5568]">
                     Nama peserta disamarkan demi privasi.
                   </p>
                 </div>
-                <Trophy className="h-5 w-5 text-amber-600" aria-hidden="true" />
+                <Trophy className="h-5 w-5 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
               </div>
 
-              <div className="mt-4 divide-y divide-slate-100 text-sm">
+              <div className="mt-4 divide-y divide-[#0E1F3A]/10 text-sm">
                 {resultSummary.leaderboard.map((row, i) => (
                   <div
                     key={`${row.code}-${i}`}
-                    className={`flex items-center justify-between py-2.5 px-2.5 rounded-lg ${
+                    className={`flex items-center justify-between py-2.5 px-2.5 rounded ${
                       row.isYou
-                        ? "bg-emerald-50 font-bold text-[#0B1F3A]"
-                        : "text-slate-800"
+                        ? "bg-[#EEF1F5] font-bold text-[#0E1F3A] border-l-2 border-[#C9A227]"
+                        : "text-[#0E1F3A]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-6 font-mono text-xs font-bold text-slate-600">
+                      <span className="verita-tabular w-6 text-xs font-bold text-[#2F5D8C]">
                         #{i + 1}
                       </span>
                       <span className="text-xs sm:text-sm">{row.code}</span>
                     </div>
-                    <div className="flex items-center gap-4 font-mono text-xs">
-                      <span className="text-slate-600">{row.durasiMenit} mnt</span>
+                    <div className="verita-tabular flex items-center gap-4 text-xs">
+                      <span className="text-[#4A5568]">{row.durasiMenit} mnt</span>
                       <span className="w-10 text-right font-bold">{row.skor}</span>
                     </div>
                   </div>
@@ -603,22 +599,22 @@ export default function MiniTryOutPage() {
           </div>
 
           {/* PEMBAHASAN TERKUNCI */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 {adminUnlockPembahasan ? (
-                  <Unlock className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+                  <Unlock className="h-5 w-5 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
                 ) : (
-                  <Lock className="h-5 w-5 text-slate-600" aria-hidden="true" />
+                  <Lock className="h-5 w-5 text-[#4A5568]" strokeWidth={1.8} aria-hidden="true" />
                 )}
                 <div>
-                  <h2 className="text-base font-bold text-[#0B1F3A]">
+                  <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                     Pembahasan &amp; Dasar Hukum Soal
                   </h2>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4A5568]">
                     {adminUnlockPembahasan
-                      ? "Status: Periode Try Out ditutup. Pembahasan telah dibuka oleh Admin."
-                      : "Status: Terkunci sampai periode Try Out ditutup oleh Admin."}
+                      ? "Periode Try Out ditutup. Pembahasan telah dibuka oleh Admin."
+                      : "Terkunci sampai periode Try Out ditutup oleh Admin."}
                   </p>
                 </div>
               </div>
@@ -626,7 +622,7 @@ export default function MiniTryOutPage() {
               <button
                 type="button"
                 onClick={() => setAdminUnlockPembahasan((v) => !v)}
-                className="min-h-[44px] rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-100"
+                className="min-h-[44px] rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3.5 py-2 text-xs font-semibold text-[#0E1F3A] hover:border-[#2F5D8C]"
               >
                 {adminUnlockPembahasan
                   ? "Simulasi Admin: Kunci Kembali"
@@ -635,15 +631,15 @@ export default function MiniTryOutPage() {
             </div>
 
             {!adminUnlockPembahasan ? (
-              <div className="mt-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center">
-                <Lock className="mx-auto h-7 w-7 text-slate-500" aria-hidden="true" />
-                <p className="mt-2 text-sm font-semibold text-slate-800">
+              <div className="mt-5 rounded border border-dashed border-[#0E1F3A]/25 bg-[#EEF1F5] p-6 text-center">
+                <Lock className="mx-auto h-7 w-7 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
+                <p className="mt-2 text-sm font-semibold text-[#0E1F3A]">
                   Pembahasan belum tersedia saat ini
                 </p>
-                <p className="mt-1 text-xs text-slate-600 max-w-md mx-auto">
-                  Untuk menjaga keadilan bagi peserta lain yang masih mengerjakan dalam
-                  periode yang sama, kunci jawaban dan pembahasan lengkap akan otomatis
-                  dibuka setelah periode Try Out berakhir.
+                <p className="mt-1 mx-auto max-w-[54ch] text-xs text-[#4A5568]">
+                  Untuk menjaga keadilan peserta yang masih mengerjakan pada periode sama,
+                  pembahasan lengkap beserta dasar hukum akan dibuka setelah periode Try
+                  Out berakhir.
                 </p>
               </div>
             ) : (
@@ -652,33 +648,33 @@ export default function MiniTryOutPage() {
                   const userAns = answers[q.id];
                   const isRight = userAns === q.kunci;
                   return (
-                    <div
-                      key={q.id}
-                      className="rounded-xl border border-slate-200 p-4 text-sm"
-                    >
+                    <div key={q.id} className="rounded border border-[#0E1F3A]/15 p-4 text-sm">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-slate-600">
+                        <span className="verita-tabular text-xs font-bold text-[#2F5D8C]">
                           Soal #{idx + 1} · {q.topik}
                         </span>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                          className={`rounded px-2.5 py-0.5 text-xs font-bold ${
                             isRight
-                              ? "bg-emerald-100 text-emerald-900"
-                              : "bg-red-100 text-red-900"
+                              ? "bg-[#2F5D8C] text-[#FAF9F6]"
+                              : "bg-[#C9A227] text-[#0E1F3A]"
                           }`}
                         >
                           {isRight
-                            ? `Benar (${q.kunci})`
+                            ? `Tepat (${q.kunci})`
                             : `Jawaban Anda: ${userAns ?? "Kosong"} · Kunci: ${q.kunci}`}
                         </span>
                       </div>
-                      <p className="mt-2 font-medium text-slate-900">{q.pertanyaan}</p>
-                      <div className="mt-3 rounded-lg bg-emerald-50/70 border border-emerald-200 p-3 text-xs text-slate-800 space-y-1">
-                        <p>
-                          <strong>Pembahasan:</strong> {q.pembahasan}
+                      <p className="mt-2 max-w-[70ch] font-medium text-[#0E1F3A]">
+                        {q.pertanyaan}
+                      </p>
+                      <div className="mt-3 rounded border-l-4 border-[#2F5D8C] bg-[#EEF1F5] p-3 text-xs text-[#0E1F3A] space-y-1">
+                        <p className="max-w-[70ch] leading-relaxed text-[#4A5568]">
+                          <strong className="text-[#0E1F3A]">Pembahasan:</strong>{" "}
+                          {q.pembahasan}
                         </p>
-                        <p className="inline-flex items-center gap-1 font-semibold text-emerald-900">
-                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        <p className="inline-flex items-center gap-1 font-semibold text-[#2F5D8C]">
+                          <BookOpen className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                           Dasar Hukum: {q.dasarHukum}
                         </p>
                       </div>

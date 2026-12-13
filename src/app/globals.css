@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --verita-navy: #0e1f3a;
+  --verita-gold: #c9a227;
+  --verita-steel: #2f5d8c;
+  --verita-paper: #faf9f6;
+  --verita-mist: #eef1f5;
+  --verita-charcoal: #4a5568;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+  --color-verita-navy: var(--verita-navy);
+  --color-verita-gold: var(--verita-gold);
+  --color-verita-steel: var(--verita-steel);
+  --color-verita-paper: var(--verita-paper);
+  --color-verita-mist: var(--verita-mist);
+  --color-verita-charcoal: var(--verita-charcoal);
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }
 
 @layer base {
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--verita-paper);
+    color: var(--verita-navy);
     font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
   }
 
   button:not(:disabled),
@@ -36,9 +50,73 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0b1f3a;
+    outline: 2px solid var(--verita-steel);
     outline-offset: 2px;
   }
+}
+
+/* Pola "Garis Buku Besar" Verita: baris horizontal tipis dengan penanda emas pendek */
+.verita-ledger-dark {
+  background-color: var(--verita-navy);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgba(238, 241, 245, 0.1) 23px,
+      rgba(238, 241, 245, 0.1) 24px
+    );
+}
+
+.verita-ledger-strip {
+  height: 54px;
+  width: 100%;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 17px,
+      rgba(238, 241, 245, 0.14) 17px,
+      rgba(238, 241, 245, 0.14) 18px
+    ),
+    radial-gradient(circle, var(--verita-gold) 1.5px, transparent 1.5px);
+  background-size: 100% 18px, 64px 18px;
+  background-position: 0 0, 12px 9px;
+}
+
+.verita-ledger-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background-color: rgba(14, 31, 58, 0.14);
+}
+
+.verita-ledger-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  height: 2px;
+  width: 48px;
+  background-color: var(--verita-gold);
+}
+
+.verita-gold-rule {
+  display: block;
+  height: 2px;
+  width: 40px;
+  background-color: var(--verita-gold);
+}
+
+.verita-wordmark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.verita-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

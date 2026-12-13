@@ -50,7 +50,7 @@ function PaketContent() {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
       setSubmitting(false);
-      setErrorMsg("Koneksi database belum aktif. Hubungkan Supabase terlebih dahulu.");
+      setErrorMsg("Koneksi database belum aktif.");
       return;
     }
 
@@ -95,35 +95,45 @@ function PaketContent() {
   }
 
   return (
-    <main id="main-content" className="mx-auto max-w-4xl px-4 py-10 sm:px-6 flex-1 w-full">
+    <main id="main-content" className="mx-auto max-w-5xl px-5 py-10 flex-1 w-full">
       <Link
         href="/"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:text-[#0B1F3A]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#2F5D8C] transition-colors duration-150 hover:text-[#0E1F3A]"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
         Kembali ke Beranda
       </Link>
 
-      <h1 className="mt-2 text-2xl font-bold text-[#0B1F3A] sm:text-3xl">
-        Pendaftaran &amp; Konfirmasi Pembayaran
-      </h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Pilih paket belajar, lakukan transfer atau QRIS, lalu unggah bukti bayar. Admin
-        akan mengaktifkan akun Anda maksimal 1x24 jam.
-      </p>
+      <div className="mt-3">
+        <span className="verita-gold-rule" aria-hidden="true" />
+        <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
+          Verita Akademi
+        </p>
+        <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A] sm:text-3xl">
+          Pendaftaran &amp; Konfirmasi Pembayaran
+        </h1>
+        <p className="mt-1.5 max-w-[65ch] text-sm text-[#4A5568]">
+          Pilih paket belajar, lakukan transfer atau QRIS, lalu unggah bukti bayar. Tim
+          Verita memverifikasi dan mengaktifkan akses maksimal 1x24 jam.
+        </p>
+      </div>
 
       {isLoggedIn === false && !submitted && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-4 text-xs text-[#0E1F3A]">
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <AlertCircle
+              className="h-4 w-4 shrink-0 text-[#2F5D8C]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
             <span>
-              Anda belum login. Masuk atau daftar akun terlebih dahulu agar paket langsung
-              terhubung ke akun Anda.
+              Anda belum masuk. Masuk atau daftar akun Verita terlebih dahulu agar paket
+              langsung terhubung ke akun Anda.
             </span>
           </div>
           <Link
             href="/login"
-            className="inline-flex min-h-[40px] items-center rounded-lg bg-[#0B1F3A] px-4 py-2 font-bold text-white hover:bg-[#13325C]"
+            className="inline-flex min-h-[40px] items-center rounded bg-[#0E1F3A] px-4 py-2 font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
           >
             Masuk / Daftar
           </Link>
@@ -131,97 +141,107 @@ function PaketContent() {
       )}
 
       {submitted ? (
-        <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-700" aria-hidden="true" />
-          <h2 className="mt-4 text-xl font-bold text-[#0B1F3A]">
+        <div className="mt-8 rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] p-8 text-center">
+          <CheckCircle2
+            className="mx-auto h-11 w-11 text-[#2F5D8C]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <h2 className="mt-4 font-serif text-2xl font-bold text-[#0E1F3A]">
             Bukti Pembayaran Diterima
           </h2>
-          <p className="mt-2 text-sm text-slate-700 max-w-md mx-auto">
-            Terima kasih <strong>{nama}</strong>. Konfirmasi untuk paket{" "}
-            <strong>{selectedPkg.nama}</strong> sudah tercatat di sistem dan sedang
-            diverifikasi admin. Notifikasi aktivasi akan dikirim ke WhatsApp{" "}
-            <strong>{wa}</strong>.
+          <p className="mt-2 mx-auto max-w-[56ch] text-sm text-[#4A5568]">
+            Terima kasih <strong className="text-[#0E1F3A]">{nama}</strong>. Konfirmasi
+            untuk paket <strong className="text-[#0E1F3A]">{selectedPkg.nama}</strong>{" "}
+            sudah tercatat dan sedang diverifikasi. Informasi aktivasi akan disampaikan ke
+            WhatsApp <strong className="verita-tabular text-[#0E1F3A]">{wa}</strong>.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/dashboard"
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#13325C]"
+              className="inline-flex min-h-[44px] items-center rounded bg-[#0E1F3A] px-5 py-2.5 text-sm font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
             >
               Ke Dashboard Peserta
             </Link>
             <Link
               href="/tryout/mini-gratis"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              className="inline-flex min-h-[44px] items-center rounded border border-[#0E1F3A]/25 bg-[#FAF9F6] px-5 py-2.5 text-sm font-semibold text-[#0E1F3A] hover:bg-[#EEF1F5]"
             >
               Coba Mini TO Gratis
             </Link>
           </div>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-5">
-          {/* PILIH PAKET & REKENING */}
-          <div className="space-y-4 md:col-span-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-bold text-[#0B1F3A]">1. Pilih Paket</h2>
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <div className="rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-5">
+              <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                1. Pilih Paket
+              </h2>
               <div className="mt-3 space-y-2.5">
                 {paidPackages.map((p) => (
                   <button
                     key={p.slug}
                     type="button"
                     onClick={() => setSelectedSlug(p.slug)}
-                    className={`min-h-[64px] w-full rounded-xl border p-3.5 text-left transition-colors duration-150 ${
+                    className={`min-h-[64px] w-full rounded border p-3.5 text-left transition-colors duration-150 ${
                       selectedSlug === p.slug
-                        ? "border-[#0B1F3A] bg-slate-50 ring-1 ring-[#0B1F3A]"
-                        : "border-slate-200 hover:border-slate-300"
+                        ? "border-2 border-[#0E1F3A] bg-[#FAF9F6]"
+                        : "border-[#0E1F3A]/15 bg-[#FAF9F6]/70 hover:border-[#2F5D8C]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#0B1F3A]">{p.nama}</span>
-                      <span className="font-mono text-sm font-extrabold text-emerald-700">
+                      <span className="text-sm font-bold text-[#0E1F3A]">{p.nama}</span>
+                      <span className="verita-tabular text-sm font-bold text-[#2F5D8C]">
                         {p.hargaLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-600">{p.durasi}</p>
+                    <p className="mt-1 text-xs text-[#4A5568]">{p.durasi}</p>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-[#0B1F3A] p-5 text-white">
-              <h2 className="text-sm font-bold">2. Instruksi Transfer / QRIS</h2>
-              <p className="mt-2 text-xs text-slate-300">
+            <div className="rounded bg-[#0E1F3A] p-5 text-[#FAF9F6]">
+              <h2 className="font-serif text-base font-bold text-[#FAF9F6]">
+                2. Instruksi Transfer / QRIS
+              </h2>
+              <p className="mt-2 text-xs text-[#EEF1F5]/85">
                 Nominal pembayaran untuk paket terpilih:{" "}
-                <strong className="font-mono text-emerald-400">
+                <strong className="verita-tabular text-[#C9A227]">
                   {selectedPkg.hargaLabel}
                 </strong>
               </p>
-              <div className="mt-3 rounded-xl bg-white/10 p-3.5 text-xs space-y-1">
-                <p className="font-bold text-white">Rekening Resmi Batch 1</p>
-                <p className="font-mono text-xs text-emerald-300">
+              <div className="mt-3 rounded border border-[#EEF1F5]/15 bg-[#FAF9F6]/5 p-3.5 text-xs space-y-1">
+                <p className="font-bold text-[#FAF9F6]">Rekening Resmi Verita</p>
+                <p className="verita-tabular text-xs font-semibold text-[#C9A227]">
                   [NOMOR REKENING AKAN DIISI SEBELUM LAUNCH]
                 </p>
-                <p className="text-slate-300">a.n. KFD Tax Education</p>
+                <p className="text-[#EEF1F5]/80">a.n. Verita (verita.id)</p>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-300">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-[#EEF1F5]/85">
+                <ShieldCheck
+                  className="h-4 w-4 shrink-0 text-[#C9A227]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
                 Invoice resmi tersedia untuk klaim pelatihan perusahaan.
               </p>
             </div>
           </div>
 
-          {/* FORM UPLOAD BUKTI */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-slate-200 bg-white p-6 md:col-span-3 space-y-4"
+            className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 lg:col-span-7 space-y-4"
           >
-            <h2 className="text-sm font-bold text-[#0B1F3A]">
+            <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
               3. Unggah Bukti Pembayaran
             </h2>
 
             <div>
               <label
                 htmlFor="paket-nama"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
               >
                 Nama Lengkap Peserta
               </label>
@@ -231,15 +251,15 @@ function PaketContent() {
                 required
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
-                placeholder="Sesuai nama untuk sertifikat"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B1F3A]"
+                placeholder="Sesuai nama untuk sertifikat Verita Akademi"
+                className="mt-1.5 min-h-[44px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3.5 py-2.5 text-sm text-[#0E1F3A] focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="paket-wa"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
               >
                 Nomor WhatsApp Aktif
               </label>
@@ -250,26 +270,26 @@ function PaketContent() {
                 value={wa}
                 onChange={(e) => setWa(e.target.value)}
                 placeholder="08xxxxxxxxxx"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B1F3A]"
+                className="verita-tabular mt-1.5 min-h-[44px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3.5 py-2.5 text-sm text-[#0E1F3A] focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="paket-bukti"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
               >
                 Bukti Transfer (JPG / PNG / PDF)
               </label>
               <label
                 htmlFor="paket-bukti"
-                className="mt-1.5 flex min-h-[110px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center transition-colors duration-150 hover:border-[#0B1F3A]"
+                className="mt-1.5 flex min-h-[110px] cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-[#0E1F3A]/25 bg-[#EEF1F5] px-4 py-6 text-center transition-colors duration-150 hover:border-[#2F5D8C]"
               >
-                <Upload className="h-6 w-6 text-slate-500" aria-hidden="true" />
-                <span className="mt-2 text-xs font-semibold text-slate-800">
-                  {fileName ? fileName : "Klik untuk pilih file bukti transfer"}
+                <Upload className="h-6 w-6 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
+                <span className="mt-2 text-xs font-semibold text-[#0E1F3A]">
+                  {fileName ? fileName : "Klik untuk memilih file bukti transfer"}
                 </span>
-                <span className="mt-0.5 text-xs text-slate-600">Maksimal 5 MB</span>
+                <span className="mt-0.5 text-xs text-[#4A5568]">Maksimal 5 MB</span>
               </label>
               <input
                 id="paket-bukti"
@@ -284,7 +304,7 @@ function PaketContent() {
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-900"
+                className="rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-3 text-xs font-semibold text-[#0E1F3A]"
               >
                 {errorMsg}
               </div>
@@ -293,7 +313,7 @@ function PaketContent() {
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[48px] w-full rounded-xl bg-emerald-700 py-3 text-sm font-bold text-white transition-[transform,background-color] duration-150 hover:bg-emerald-800 active:scale-[0.98] disabled:opacity-60"
+              className="min-h-[48px] w-full rounded bg-[#0E1F3A] py-3 text-sm font-bold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#2F5D8C] active:scale-[0.98] disabled:opacity-60"
             >
               {submitting
                 ? "Mengirim..."
@@ -308,9 +328,9 @@ function PaketContent() {
 
 export default function PaketPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0E1F3A]">
       <Navbar />
-      <Suspense fallback={<div className="p-10 text-center text-sm">Memuat halaman paket...</div>}>
+      <Suspense fallback={<div className="p-10 text-center text-sm text-[#4A5568]">Memuat halaman paket...</div>}>
         <PaketContent />
       </Suspense>
       <Footer />

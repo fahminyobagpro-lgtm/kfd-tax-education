@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Verita
 
-## Getting Started
+**Mengejar yang benar, setiap hari.**
 
-First, run the development server:
+Ekosistem media dan akademi perpajakan, akuntansi, dan ekonomi (`verita.id`).
 
+## Arsitektur Ekosistem
+- **Verita Akademi** — Kelas persiapan Uji Kompetensi Perpajakan (UKP) PMK Nomor 55 Tahun 2026, Try Out CAT/CBT, dan Bank Soal per topik.
+- **Verita Pustaka** — Modul PDF berlisensi dan rekaman pembelajaran terstruktur.
+- **Verita Media** — Artikel, FAQ, dan forum edukasi publik *(bertahap)*.
+- **Verita Riset & Verita Alat** — Kajian regulasi dan kalkulator perpajakan *(bertahap)*.
+
+## Menjalankan Lokal
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`. Salin `.env.local.example` menjadi `.env.local` lalu isi kredensial proyek Supabase Anda.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Independensi & Kontak
+Verita adalah lembaga edukasi independen dan tidak berafiliasi dengan DJP maupun Kementerian Keuangan. Seluruh materi bersumber dari regulasi publik dan literatur akademis.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kontak & laporan koreksi: `halo@verita.id` · `verita.id`

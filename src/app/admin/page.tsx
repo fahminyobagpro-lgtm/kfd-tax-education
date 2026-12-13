@@ -69,7 +69,6 @@ interface PaymentDbRow {
   catatan: string | null;
   status: string;
   created_at: string;
-  profiles?: { nama: string } | null;
   packages?: { nama: string; durasi_hari: number } | null;
 }
 
@@ -234,7 +233,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "template_bank_soal_kfd.csv";
+    a.download = "template_bank_soal_verita.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -309,7 +308,7 @@ export default function AdminPage() {
 
     setNotice({
       type: "ok",
-      text: `Berhasil mengimpor ${payload.length} soal ke Supabase!`,
+      text: `Berhasil mengimpor ${payload.length} soal ke database Verita.`,
     });
     setParsedRows([]);
     setCsvErrors([]);
@@ -354,7 +353,10 @@ export default function AdminPage() {
       setNotice({ type: "err", text: error.message });
     } else {
       setToJudul("");
-      setNotice({ type: "ok", text: "Try Out baru berhasil dibuat (pembahasan default terkunci)." });
+      setNotice({
+        type: "ok",
+        text: "Try Out baru berhasil dibuat (pembahasan default terkunci).",
+      });
       loadAllData();
     }
   }
@@ -426,7 +428,7 @@ export default function AdminPage() {
       setSesiJudul("");
       setSesiZoom("");
       setSesiNomor((n) => n + 1);
-      setNotice({ type: "ok", text: "Sesi live baru berhasil ditambahkan!" });
+      setNotice({ type: "ok", text: "Sesi live baru berhasil ditambahkan." });
       loadAllData();
     }
   }
@@ -486,7 +488,7 @@ export default function AdminPage() {
       setMatUrl("");
       setMatFile(null);
       setMatFree(false);
-      setNotice({ type: "ok", text: "Materi pembelajaran berhasil disimpan!" });
+      setNotice({ type: "ok", text: "Materi Verita Pustaka berhasil disimpan." });
       loadAllData();
     }
   }
@@ -532,35 +534,39 @@ export default function AdminPage() {
     setNotice({
       type: "ok",
       text: approve
-        ? "Pembayaran disetujui dan paket peserta otomatis diaktifkan!"
+        ? "Pembayaran disetujui dan keanggotaan peserta otomatis diaktifkan."
         : "Pembayaran ditolak.",
     });
     loadAllData();
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0E1F3A]">
       <Navbar />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 flex-1 w-full">
+      <main id="main-content" className="mx-auto max-w-6xl px-5 py-8 flex-1 w-full">
         {authState === "loading" && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+          <div className="rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-10 text-center text-sm text-[#4A5568]">
             Memeriksa hak akses admin...
           </div>
         )}
 
         {authState === "unauthenticated" && (
-          <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <ShieldAlert className="mx-auto h-10 w-10 text-amber-500" />
-            <h1 className="mt-3 text-xl font-bold text-[#0B1F3A]">
-              Login Diperlukan untuk Akses Admin
+          <div className="mx-auto max-w-lg rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-8 text-center">
+            <ShieldAlert
+              className="mx-auto h-10 w-10 text-[#2F5D8C]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <h1 className="mt-3 font-serif text-xl font-bold text-[#0E1F3A]">
+              Login Diperlukan untuk Panel Admin
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
-              Silakan daftar atau masuk menggunakan akun Supabase Anda terlebih dahulu.
+            <p className="mt-2 text-sm text-[#4A5568]">
+              Silakan masuk menggunakan akun pengajar atau admin Verita Anda.
             </p>
             <Link
               href="/login"
-              className="mt-5 inline-block rounded-xl bg-[#0B1F3A] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#13325C]"
+              className="mt-5 inline-flex min-h-[44px] items-center rounded bg-[#0E1F3A] px-6 py-2.5 text-sm font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
             >
               Ke Halaman Login
             </Link>
@@ -568,33 +574,21 @@ export default function AdminPage() {
         )}
 
         {authState === "forbidden" && (
-          <div className="mx-auto max-w-2xl rounded-2xl border border-amber-200 bg-white p-8 shadow-sm">
-            <div className="flex items-center gap-2.5 text-amber-700">
-              <ShieldAlert className="h-6 w-6" />
-              <h1 className="text-lg font-bold">
-                Akun Anda Masih Berperan sebagai &quot;Peserta&quot;
+          <div className="mx-auto max-w-2xl rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-8">
+            <div className="flex items-center gap-2.5 text-[#0E1F3A]">
+              <ShieldAlert className="h-6 w-6 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
+              <h1 className="font-serif text-lg font-bold">
+                Akun Anda Berperan sebagai Peserta
               </h1>
             </div>
-            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-              Anda login sebagai <strong>{userEmail}</strong>. Untuk menjadikan akun Anda
-              sebagai <strong>Admin</strong> KFD Tax Education, jalankan 1 baris perintah
-              ini di <strong>Supabase → SQL Editor</strong> lalu refresh halaman ini:
+            <p className="mt-3 text-sm text-[#4A5568] leading-relaxed">
+              Anda login sebagai <strong className="text-[#0E1F3A]">{userEmail}</strong>.
+              Halaman ini khusus tim pengajar dan administrator Verita.
             </p>
-            <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs text-emerald-300">
-{`update public.profiles
-set role = 'admin'
-where id = (select id from auth.users where email = '${userEmail}');`}
-            </pre>
             <div className="mt-5 flex gap-3">
-              <button
-                onClick={() => window.location.reload()}
-                className="rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#13325C]"
-              >
-                Sudah Saya Jalankan, Refresh
-              </button>
               <Link
                 href="/dashboard"
-                className="rounded-xl border border-slate-300 px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex min-h-[44px] items-center rounded bg-[#0E1F3A] px-5 py-2.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
               >
                 Kembali ke Dashboard
               </Link>
@@ -606,29 +600,34 @@ where id = (select id from auth.users where email = '${userEmail}');`}
           <>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                  <Database className="h-3.5 w-3.5" />
-                  Terhubung ke Supabase
-                </span>
-                <h1 className="mt-2 text-2xl font-extrabold text-[#0B1F3A]">
-                  Admin Panel: KFD Tax Education
+                <span className="verita-gold-rule" aria-hidden="true" />
+                <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#2F5D8C]">
+                  <Database className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                  Database Terhubung
+                </p>
+                <h1 className="mt-1 font-serif text-2xl font-bold text-[#0E1F3A]">
+                  Panel Admin Verita
                 </h1>
               </div>
               <button
+                type="button"
                 onClick={loadAllData}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#0E1F3A]/20 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#0E1F3A] hover:bg-[#EEF1F5]"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${loadingData ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`h-3.5 w-3.5 text-[#2F5D8C] ${loadingData ? "animate-spin" : ""}`}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
                 Muat Ulang Data
               </button>
             </div>
 
             {notice && (
               <div
-                className={`mt-5 rounded-xl border p-3.5 text-xs font-medium ${
-                  notice.type === "ok"
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                    : "border-red-200 bg-red-50 text-red-900"
+                role="status"
+                className={`mt-5 rounded border-l-4 bg-[#EEF1F5] p-3.5 text-xs font-semibold text-[#0E1F3A] ${
+                  notice.type === "ok" ? "border-[#2F5D8C]" : "border-[#C9A227]"
                 }`}
               >
                 {notice.text}
@@ -636,70 +635,70 @@ where id = (select id from auth.users where email = '${userEmail}');`}
             )}
 
             {/* TABS */}
-            <div className="mt-6 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+            <div className="mt-6 flex flex-wrap gap-2 border-b border-[#0E1F3A]/12 pb-3">
               <button
                 type="button"
                 onClick={() => setActiveTab("soal")}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
                   activeTab === "soal"
-                    ? "bg-[#0B1F3A] text-white"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                    : "border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#0E1F3A] hover:border-[#2F5D8C]"
                 }`}
               >
-                <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
-                Bank Soal &amp; Import CSV ({questions.length})
+                <FileSpreadsheet className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                Bank Soal &amp; CSV ({questions.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("tryout")}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
                   activeTab === "tryout"
-                    ? "bg-[#0B1F3A] text-white"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                    : "border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#0E1F3A] hover:border-[#2F5D8C]"
                 }`}
               >
-                <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                <ClipboardList className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 Kelola Try Out ({tryouts.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("materi")}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
                   activeTab === "materi"
-                    ? "bg-[#0B1F3A] text-white"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                    : "border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#0E1F3A] hover:border-[#2F5D8C]"
                 }`}
               >
-                <Video className="h-4 w-4" aria-hidden="true" />
-                Materi &amp; Jadwal Live ({materials.length})
+                <Video className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                Verita Pustaka &amp; Live ({materials.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("pembayaran")}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2.5 text-xs font-bold transition-colors duration-150 ${
                   activeTab === "pembayaran"
-                    ? "bg-[#0B1F3A] text-white"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                    : "border border-[#0E1F3A]/15 bg-[#EEF1F5] text-[#0E1F3A] hover:border-[#2F5D8C]"
                 }`}
               >
-                <CreditCard className="h-4 w-4" aria-hidden="true" />
-                Verifikasi Pembayaran ({payments.filter((p) => p.status === "pending").length}{" "}
-                pending)
+                <CreditCard className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                Verifikasi Pembayaran (
+                {payments.filter((p) => p.status === "pending").length} pending)
               </button>
             </div>
 
             {/* TAB 1: BANK SOAL & IMPORT CSV */}
             {activeTab === "soal" && (
               <div className="mt-6 space-y-6">
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-base font-bold text-[#0B1F3A]">
+                      <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                         Import Bank Soal dari Google Sheet / CSV
                       </h2>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[#4A5568]">
                         Kode topik tersedia:{" "}
-                        <span className="font-mono font-semibold text-slate-700">
+                        <span className="font-semibold text-[#2F5D8C]">
                           {topics.map((t) => t.kode).join(", ")}
                         </span>
                       </p>
@@ -707,19 +706,19 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                     <button
                       type="button"
                       onClick={handleDownloadTemplate}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-4 py-2 text-xs font-bold text-[#0E1F3A] hover:border-[#2F5D8C]"
                     >
-                      <Download className="h-4 w-4" />
-                      Download Template CSV
+                      <Download className="h-4 w-4 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
+                      Unduh Template CSV
                     </button>
                   </div>
 
-                  <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center hover:border-[#0B1F3A]">
-                    <Upload className="h-6 w-6 text-slate-400" />
-                    <span className="mt-2 text-xs font-bold text-slate-700">
+                  <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-[#0E1F3A]/25 bg-[#EEF1F5] px-4 py-6 text-center hover:border-[#2F5D8C]">
+                    <Upload className="h-6 w-6 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="mt-2 text-xs font-bold text-[#0E1F3A]">
                       Pilih file .csv dari komputer Anda
                     </span>
-                    <span className="mt-0.5 text-[11px] text-slate-500">
+                    <span className="mt-0.5 text-[11px] text-[#4A5568]">
                       Dari Google Sheet: File → Download → Comma Separated Values (.csv)
                     </span>
                     <input
@@ -731,9 +730,9 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                   </label>
 
                   {csvErrors.length > 0 && (
-                    <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                    <div className="mt-4 rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-3 text-xs text-[#0E1F3A]">
                       <p className="font-bold">Catatan Validasi CSV:</p>
-                      <ul className="mt-1 list-disc pl-4">
+                      <ul className="mt-1 list-disc pl-4 text-[#4A5568]">
                         {csvErrors.map((err, i) => (
                           <li key={i}>{err}</li>
                         ))}
@@ -744,23 +743,23 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                   {parsedRows.length > 0 && (
                     <div className="mt-5">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-emerald-800">
+                        <p className="text-xs font-bold text-[#2F5D8C]">
                           Siap diimpor: {parsedRows.length} soal valid
                         </p>
                         <button
                           type="button"
                           disabled={importing}
                           onClick={handleImportToSupabase}
-                          className="min-h-[44px] rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-emerald-800 active:scale-[0.98] disabled:opacity-50"
+                          className="min-h-[44px] rounded bg-[#0E1F3A] px-5 py-2 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C] disabled:opacity-50"
                         >
                           {importing
                             ? "Mengimpor..."
-                            : `Import ${parsedRows.length} Soal ke Supabase`}
+                            : `Import ${parsedRows.length} Soal ke Database`}
                         </button>
                       </div>
-                      <div className="mt-3 max-h-60 overflow-auto rounded-xl border border-slate-200">
+                      <div className="mt-3 max-h-60 overflow-auto rounded border border-[#0E1F3A]/15">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-slate-100 text-slate-600">
+                          <thead className="bg-[#EEF1F5] text-[#0E1F3A]">
                             <tr>
                               <th className="p-2.5">Kode</th>
                               <th className="p-2.5">Topik</th>
@@ -768,13 +767,13 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                               <th className="p-2.5">Kunci</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100">
+                          <tbody className="divide-y divide-[#0E1F3A]/10">
                             {parsedRows.map((r) => (
                               <tr key={r.kode_soal}>
-                                <td className="p-2.5 font-mono font-bold">{r.kode_soal}</td>
+                                <td className="verita-tabular p-2.5 font-bold">{r.kode_soal}</td>
                                 <td className="p-2.5">{r.topik_kode}</td>
                                 <td className="p-2.5 line-clamp-1 max-w-md">{r.pertanyaan}</td>
-                                <td className="p-2.5 font-bold text-emerald-700">{r.kunci}</td>
+                                <td className="p-2.5 font-bold text-[#2F5D8C]">{r.kunci}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -784,20 +783,19 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                   )}
                 </div>
 
-                {/* DAFTAR SOAL DI DATABASE */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h2 className="text-base font-bold text-[#0B1F3A]">
-                    Soal Tersimpan di Supabase ({questions.length})
+                <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
+                  <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                    Soal Tersimpan ({questions.length})
                   </h2>
                   {questions.length === 0 ? (
-                    <p className="mt-4 text-xs text-slate-500">
-                      Belum ada soal di database. Klik &quot;Download Template CSV&quot; di
-                      atas lalu upload untuk mencoba import pertama Anda.
+                    <p className="mt-4 text-xs text-[#4A5568]">
+                      Belum ada soal di database. Unduh template CSV di atas lalu unggah
+                      untuk memulai import pertama.
                     </p>
                   ) : (
                     <div className="mt-4 overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="border-b border-slate-200 text-slate-500">
+                        <thead className="border-b border-[#0E1F3A]/15 text-[#4A5568]">
                           <tr>
                             <th className="py-2 pr-3">Kode</th>
                             <th className="py-2 pr-3">Topik</th>
@@ -807,23 +805,24 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                             <th className="py-2 text-right">Aksi</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#0E1F3A]/10">
                           {questions.map((q) => (
                             <tr key={q.id}>
-                              <td className="py-3 pr-3 font-mono font-bold text-[#0B1F3A]">
+                              <td className="verita-tabular py-3 pr-3 font-bold text-[#0E1F3A]">
                                 {q.kode_soal}
                               </td>
                               <td className="py-3 pr-3">{q.topics?.kode ?? "-"}</td>
                               <td className="py-3 pr-3 max-w-md truncate">{q.pertanyaan}</td>
-                              <td className="py-3 pr-3 font-bold text-emerald-700">{q.kunci}</td>
-                              <td className="py-3 pr-3 text-slate-500">{q.dasar_hukum}</td>
+                              <td className="py-3 pr-3 font-bold text-[#2F5D8C]">{q.kunci}</td>
+                              <td className="py-3 pr-3 text-[#4A5568]">{q.dasar_hukum}</td>
                               <td className="py-3 text-right">
                                 <button
+                                  type="button"
                                   onClick={() => handleDeleteQuestion(q.id)}
-                                  className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                                  className="rounded p-1.5 text-[#4A5568] hover:bg-[#EEF1F5] hover:text-[#0E1F3A]"
                                   title="Hapus soal"
                                 >
-                                  <Trash2 className="h-4 w-4" />
+                                  <Trash2 className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                                 </button>
                               </td>
                             </tr>
@@ -838,14 +837,16 @@ where id = (select id from auth.users where email = '${userEmail}');`}
 
             {/* TAB 2: KELOLA TRY OUT */}
             {activeTab === "tryout" && (
-              <div className="mt-6 grid gap-6 md:grid-cols-5">
+              <div className="mt-6 grid gap-6 lg:grid-cols-12">
                 <form
                   onSubmit={handleCreateTryout}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-2 space-y-4 h-fit"
+                  className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 lg:col-span-5 space-y-4 h-fit"
                 >
-                  <h2 className="text-base font-bold text-[#0B1F3A]">Buat Paket Try Out</h2>
+                  <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                    Buat Paket Try Out
+                  </h2>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]">
                       Judul Try Out
                     </label>
                     <input
@@ -854,12 +855,12 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                       value={toJudul}
                       onChange={(e) => setToJudul(e.target.value)}
                       placeholder="Contoh: Full Try Out #1 UKP Tingkat B"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-[#0B1F3A] focus:outline-none"
+                      className="mt-1.5 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]">
                         Jenis
                       </label>
                       <select
@@ -867,7 +868,7 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                         onChange={(e) =>
                           setToJenis(e.target.value as "mini" | "full" | "latihan")
                         }
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                        className="mt-1.5 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                       >
                         <option value="full">Full TO</option>
                         <option value="mini">Mini TO</option>
@@ -875,7 +876,7 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]">
                         Durasi (Menit)
                       </label>
                       <input
@@ -884,83 +885,82 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                         max={300}
                         value={toDurasi}
                         onChange={(e) => setToDurasi(Number(e.target.value))}
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                        className="verita-tabular mt-1.5 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                       />
                     </div>
                   </div>
-                  <label className="flex items-center gap-2 text-xs text-slate-700">
+                  <label className="flex items-center gap-2 text-xs text-[#0E1F3A]">
                     <input
                       type="checkbox"
                       checked={toFree}
                       onChange={(e) => setToFree(e.target.checked)}
                     />
-                    Gratis untuk semua peserta (Lead Magnet)
+                    Gratis untuk semua peserta
                   </label>
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] py-2.5 text-xs font-bold text-white hover:bg-[#13325C]"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded bg-[#0E1F3A] py-2.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
                   >
-                    <Plus className="h-4 w-4" />
+                    <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                     Buat Try Out Baru
                   </button>
                 </form>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-3">
-                  <h2 className="text-base font-bold text-[#0B1F3A]">
-                    Daftar Try Out & Kontrol Pembahasan
+                <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 lg:col-span-7">
+                  <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                    Daftar Try Out &amp; Kontrol Pembahasan
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Pembahasan terkunci secara default. Klik tombol di kanan untuk membuka
-                    pembahasan setelah periode TO berakhir.
+                  <p className="mt-1 text-xs text-[#4A5568]">
+                    Pembahasan terkunci secara default sampai periode Try Out berakhir.
                   </p>
                   {tryouts.length === 0 ? (
-                    <p className="mt-4 text-xs text-slate-500">Belum ada Try Out dibuat.</p>
+                    <p className="mt-4 text-xs text-[#4A5568]">Belum ada Try Out dibuat.</p>
                   ) : (
                     <div className="mt-4 space-y-3">
                       {tryouts.map((t) => (
                         <div
                           key={t.id}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-4"
                         >
                           <div>
-                            <p className="text-sm font-bold text-[#0B1F3A]">{t.judul}</p>
-                            <p className="text-xs text-slate-500">
-                              {t.jenis.toUpperCase()} • {t.durasi_menit} menit • Passing Grade{" "}
-                              {t.passing_grade} • {t.is_free ? "Gratis" : "Berbayar"}
+                            <p className="text-sm font-bold text-[#0E1F3A]">{t.judul}</p>
+                            <p className="verita-tabular text-xs text-[#4A5568]">
+                              {t.jenis.toUpperCase()} · {t.durasi_menit} menit · Passing
+                              grade {t.passing_grade} · {t.is_free ? "Gratis" : "Akademi"}
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleAttachAllQuestions(t)}
-                              className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                              className="min-h-[40px] rounded border border-[#0E1F3A]/20 bg-[#FAF9F6] px-3 py-1.5 text-xs font-bold text-[#0E1F3A] hover:border-[#2F5D8C]"
                             >
-                              Pasang Semua Soal ({questions.length})
+                              Pasang Soal ({questions.length})
                             </button>
                             <Link
                               href={`/tryout/${t.slug}`}
-                              className="inline-flex min-h-[40px] items-center rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13325C]"
+                              className="inline-flex min-h-[40px] items-center rounded bg-[#0E1F3A] px-3 py-1.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
                             >
                               Buka TO
                             </Link>
                             <button
                               type="button"
                               onClick={() => togglePembahasan(t)}
-                              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-150 ${
+                              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded px-3 py-1.5 text-xs font-bold transition-colors duration-150 ${
                                 t.pembahasan_terbuka
-                                  ? "bg-emerald-100 text-emerald-900 hover:bg-emerald-200"
-                                  : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                                  ? "bg-[#2F5D8C] text-[#FAF9F6]"
+                                  : "bg-[#C9A227] text-[#0E1F3A]"
                               }`}
                             >
                               {t.pembahasan_terbuka ? (
                                 <>
-                                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
-                                  Pembahasan Terbuka
+                                  <Unlock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                                  Terbuka
                                 </>
                               ) : (
                                 <>
-                                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                                  Pembahasan Terkunci
+                                  <Lock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                                  Terkunci
                                 </>
                               )}
                             </button>
@@ -973,21 +973,20 @@ where id = (select id from auth.users where email = '${userEmail}');`}
               </div>
             )}
 
-            {/* TAB 3: MATERI & JADWAL LIVE */}
+            {/* TAB 3: VERITA PUSTAKA & JADWAL LIVE */}
             {activeTab === "materi" && (
               <div className="mt-6 space-y-6">
                 <div className="grid gap-6 md:grid-cols-2">
-                  {/* FORM TAMBAH SESI */}
                   <form
                     onSubmit={handleCreateSession}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3.5"
+                    className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 space-y-3.5"
                   >
-                    <h2 className="text-base font-bold text-[#0B1F3A]">
+                    <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                       1. Tambah Sesi Live
                     </h2>
                     <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Sesi Ke
                         </label>
                         <input
@@ -996,11 +995,11 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                           required
                           value={sesiNomor}
                           onChange={(e) => setSesiNomor(Number(e.target.value))}
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          className="verita-tabular mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                       <div className="col-span-2">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Judul Sesi
                         </label>
                         <input
@@ -1008,14 +1007,14 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                           required
                           value={sesiJudul}
                           onChange={(e) => setSesiJudul(e.target.value)}
-                          placeholder="Contoh: KUP, PPSP & Peradilan Pajak"
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          placeholder="Contoh: KUP, PPSP, dan Peradilan Pajak"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Pengajar
                         </label>
                         <input
@@ -1023,23 +1022,23 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                           value={sesiPengajar}
                           onChange={(e) => setSesiPengajar(e.target.value)}
                           placeholder="Nama pengajar"
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Jadwal Live
                         </label>
                         <input
                           type="datetime-local"
                           value={sesiJadwal}
                           onChange={(e) => setSesiJadwal(e.target.value)}
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                         Link Zoom / Teams (Opsional)
                       </label>
                       <input
@@ -1047,35 +1046,34 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                         value={sesiZoom}
                         onChange={(e) => setSesiZoom(e.target.value)}
                         placeholder="https://zoom.us/j/..."
-                        className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                        className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] py-2.5 text-xs font-bold text-white hover:bg-[#13325C]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded bg-[#0E1F3A] py-2.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#2F5D8C]"
                     >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                       Simpan Sesi Live
                     </button>
                   </form>
 
-                  {/* FORM TAMBAH MATERI VIDEO / PDF */}
                   <form
                     onSubmit={handleCreateMaterial}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3.5"
+                    className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 space-y-3.5"
                   >
-                    <h2 className="text-base font-bold text-[#0B1F3A]">
-                      2. Tambah Modul PDF / Video YouTube
+                    <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                      2. Tambah Modul PDF / Video
                     </h2>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                         Pilih Sesi
                       </label>
                       <select
                         required
                         value={matSessionId}
                         onChange={(e) => setMatSessionId(e.target.value)}
-                        className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                        className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                       >
                         <option value="">-- Pilih sesi terlebih dahulu --</option>
                         {sessions.map((s) => (
@@ -1087,7 +1085,7 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       <div className="col-span-2">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Judul Materi
                         </label>
                         <input
@@ -1095,39 +1093,40 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                           required
                           value={matJudul}
                           onChange={(e) => setMatJudul(e.target.value)}
-                          placeholder="Contoh: Rekaman Sesi 1 / Slide PDF KUP"
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          placeholder="Contoh: Modul 1 PPh Pasal 21 (PDF)"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           Tipe
                         </label>
                         <select
                           value={matTipe}
                           onChange={(e) => setMatTipe(e.target.value as "video" | "pdf")}
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         >
                           <option value="video">Video (YouTube)</option>
-                          <option value="pdf">Modul PDF / Drive</option>
+                          <option value="pdf">Modul PDF</option>
                         </select>
                       </div>
                     </div>
+
                     {matTipe === "pdf" ? (
                       <div className="space-y-2.5">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700">
+                          <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                             Upload File PDF Langsung (Maks. 20 MB)
                           </label>
                           <input
                             type="file"
                             accept=".pdf,application/pdf"
                             onChange={(e) => setMatFile(e.target.files?.[0] ?? null)}
-                            className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0B1F3A] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+                            className="mt-1 block w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 py-2 text-xs text-[#0E1F3A] file:mr-3 file:rounded file:border-0 file:bg-[#0E1F3A] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#FAF9F6]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600">
+                          <label className="block text-xs font-semibold text-[#4A5568]">
                             Atau tempel link PDF eksternal (opsional jika sudah upload)
                           </label>
                           <input
@@ -1135,13 +1134,13 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                             value={matUrl}
                             onChange={(e) => setMatUrl(e.target.value)}
                             placeholder="https://..."
-                            className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                            className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                           />
                         </div>
                       </div>
                     ) : (
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#0E1F3A]">
                           URL Video YouTube Unlisted
                         </label>
                         <input
@@ -1150,44 +1149,44 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                           value={matUrl}
                           onChange={(e) => setMatUrl(e.target.value)}
                           placeholder="https://youtu.be/..."
-                          className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-xs"
+                          className="mt-1 min-h-[42px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] px-3 text-xs"
                         />
                       </div>
                     )}
-                    <label className="flex items-center gap-2 text-xs text-slate-700">
+
+                    <label className="flex items-center gap-2 text-xs text-[#0E1F3A]">
                       <input
                         type="checkbox"
                         checked={matFree}
                         onChange={(e) => setMatFree(e.target.checked)}
                       />
-                      Buka gratis untuk semua peserta (Preview)
+                      Buka gratis untuk semua peserta (Pratinjau)
                     </label>
                     <button
                       type="submit"
                       disabled={matUploading}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded bg-[#2F5D8C] py-2.5 text-xs font-bold text-[#FAF9F6] hover:bg-[#0E1F3A] disabled:opacity-60"
                     >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                       {matUploading ? "Mengunggah PDF..." : "Simpan Materi"}
                     </button>
                   </form>
                 </div>
 
-                {/* DAFTAR SESI & MATERI */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-[#0B1F3A]">
-                      Daftar Sesi &amp; Materi Tersimpan ({sessions.length} Sesi)
+                    <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
+                      Daftar Sesi &amp; Modul Tersimpan ({sessions.length} Sesi)
                     </h2>
                     <Link
                       href="/materi"
-                      className="text-xs font-bold text-emerald-700 hover:underline"
+                      className="text-xs font-bold text-[#2F5D8C] underline"
                     >
-                      Lihat Tampilan Peserta (/materi)
+                      Lihat Verita Pustaka (/materi)
                     </Link>
                   </div>
                   {sessions.length === 0 ? (
-                    <p className="mt-4 text-xs text-slate-600">
+                    <p className="mt-4 text-xs text-[#4A5568]">
                       Belum ada sesi dibuat. Tambahkan Sesi 1 menggunakan form di atas.
                     </p>
                   ) : (
@@ -1197,36 +1196,36 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                         return (
                           <div
                             key={s.id}
-                            className="rounded-xl border border-slate-200 p-4 text-xs"
+                            className="rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-4 text-xs"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <p className="text-sm font-bold text-[#0B1F3A]">
+                              <p className="text-sm font-bold text-[#0E1F3A]">
                                 Sesi {s.nomor_sesi}: {s.judul}
                               </p>
-                              <span className="text-slate-600">
+                              <span className="text-[#4A5568]">
                                 Pengajar: {s.pengajar || "-"}
                               </span>
                             </div>
                             {sesiMats.length === 0 ? (
-                              <p className="mt-2 text-slate-500">
-                                Belum ada video/PDF di sesi ini.
+                              <p className="mt-2 text-[#4A5568]">
+                                Belum ada video/PDF pada sesi ini.
                               </p>
                             ) : (
                               <ul className="mt-3 space-y-1.5">
                                 {sesiMats.map((m) => (
                                   <li
                                     key={m.id}
-                                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                                    className="flex items-center justify-between rounded bg-[#FAF9F6] px-3 py-2"
                                   >
-                                    <span className="inline-flex items-center gap-2 font-medium text-slate-800">
+                                    <span className="inline-flex items-center gap-2 font-medium text-[#0E1F3A]">
                                       {m.tipe === "video" ? (
-                                        <Video className="h-3.5 w-3.5 text-emerald-700" />
+                                        <Video className="h-3.5 w-3.5 text-[#2F5D8C]" strokeWidth={1.8} />
                                       ) : (
-                                        <FileText className="h-3.5 w-3.5 text-blue-700" />
+                                        <FileText className="h-3.5 w-3.5 text-[#0E1F3A]" strokeWidth={1.8} />
                                       )}
                                       {m.judul}
                                       {m.is_free && (
-                                        <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-900">
+                                        <span className="rounded bg-[#EEF1F5] px-1.5 py-0.5 text-[10px] font-bold text-[#2F5D8C]">
                                           GRATIS
                                         </span>
                                       )}
@@ -1234,10 +1233,10 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                                     <button
                                       type="button"
                                       onClick={() => handleDeleteMaterial(m.id)}
-                                      className="rounded p-1 text-slate-500 hover:bg-red-50 hover:text-red-700"
+                                      className="rounded p-1 text-[#4A5568] hover:bg-[#EEF1F5] hover:text-[#0E1F3A]"
                                       aria-label={`Hapus ${m.judul}`}
                                     >
-                                      <Trash2 className="h-3.5 w-3.5" />
+                                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.8} />
                                     </button>
                                   </li>
                                 ))}
@@ -1254,12 +1253,12 @@ where id = (select id from auth.users where email = '${userEmail}');`}
 
             {/* TAB 4: VERIFIKASI PEMBAYARAN */}
             {activeTab === "pembayaran" && (
-              <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-base font-bold text-[#0B1F3A]">
+              <div className="mt-6 rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6">
+                <h2 className="font-serif text-base font-bold text-[#0E1F3A]">
                   Konfirmasi Pembayaran Peserta
                 </h2>
                 {payments.length === 0 ? (
-                  <p className="mt-4 text-xs text-slate-500">
+                  <p className="mt-4 text-xs text-[#4A5568]">
                     Belum ada konfirmasi pembayaran masuk.
                   </p>
                 ) : (
@@ -1267,15 +1266,14 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                     {payments.map((p) => (
                       <div
                         key={p.id}
-                        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-4 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] p-4 text-xs"
                       >
                         <div>
-                          <p className="text-sm font-bold text-[#0B1F3A]">
-                            {p.profiles?.nama || "Peserta"} ({p.packages?.nama || "Paket"})
+                          <p className="text-sm font-bold text-[#0E1F3A]">
+                            {p.packages?.nama || "Paket Verita Akademi"}
                           </p>
-                          <p className="mt-0.5 text-slate-500">
-                            Nominal: Rp{p.nominal.toLocaleString("id-ID")} • Catatan:{" "}
-                            {p.catatan || "-"}
+                          <p className="verita-tabular mt-0.5 text-[#4A5568]">
+                            Nominal: Rp{p.nominal.toLocaleString("id-ID")} · {p.catatan || "-"}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
@@ -1284,26 +1282,26 @@ where id = (select id from auth.users where email = '${userEmail}');`}
                               <button
                                 type="button"
                                 onClick={() => handleVerifyPayment(p, true)}
-                                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white transition-colors duration-150 hover:bg-emerald-800"
+                                className="inline-flex min-h-[44px] items-center gap-1 rounded bg-[#2F5D8C] px-3 py-1.5 font-bold text-[#FAF9F6] hover:bg-[#0E1F3A]"
                               >
-                                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                                 Setujui &amp; Aktifkan
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleVerifyPayment(p, false)}
-                                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 font-bold text-red-800 transition-colors duration-150 hover:bg-red-100"
+                                className="inline-flex min-h-[44px] items-center gap-1 rounded border border-[#0E1F3A]/25 bg-[#FAF9F6] px-3 py-1.5 font-bold text-[#0E1F3A] hover:bg-[#EEF1F5]"
                               >
-                                <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                                <XCircle className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                                 Tolak
                               </button>
                             </>
                           ) : (
                             <span
-                              className={`rounded-full px-3 py-1 font-bold uppercase ${
+                              className={`rounded px-3 py-1 font-bold uppercase ${
                                 p.status === "disetujui"
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : "bg-red-100 text-red-800"
+                                  ? "bg-[#2F5D8C] text-[#FAF9F6]"
+                                  : "bg-[#C9A227] text-[#0E1F3A]"
                               }`}
                             >
                               {p.status}

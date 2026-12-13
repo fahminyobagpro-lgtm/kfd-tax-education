@@ -1,5 +1,5 @@
 -- =============================================================================
--- KFD Tax Education — Sprint 3: Server-Side RPC untuk Try Out CBT & Bank Soal
+-- Verita (verita.id) — Sprint 3: Server-Side RPC untuk Try Out CBT & Bank Soal
 -- Jalankan file ini di Supabase Dashboard > SQL Editor (setelah schema.sql)
 -- =============================================================================
 

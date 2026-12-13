@@ -3,64 +3,68 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Menu, X, GraduationCap, LogOut, UserCircle2 } from "lucide-react";
-import { clearDemoUser, DemoUser, getDemoUser } from "@/lib/demoAuth";
+import { Menu, X, LogOut, User } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
+import { VeritaLogo } from "@/components/VeritaLogo";
+
+interface NavUser {
+  nama: string;
+  email: string;
+  role: "peserta" | "pengajar" | "admin";
+}
 
 export function Navbar() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [user, setUser] = useState<DemoUser | null>(null);
+  const [user, setUser] = useState<NavUser | null>(null);
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
 
     async function loadUser() {
-      if (supabase) {
-        const {
-          data: { user: sbUser },
-        } = await supabase.auth.getUser();
-        if (sbUser) {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("nama, role, anon_code")
-            .eq("id", sbUser.id)
-            .maybeSingle();
-
-          setUser({
-            nama:
-              profile?.nama ||
-              (sbUser.user_metadata?.full_name as string) ||
-              sbUser.email?.split("@")[0] ||
-              "Peserta",
-            email: sbUser.email || "",
-            role: profile?.role === "admin" ? "admin" : "peserta",
-            paket: "Akun Gratis",
-            anonCode: profile?.anon_code || "Peserta #KFD",
-          });
-          return;
-        }
+      if (!supabase) return;
+      const {
+        data: { user: sbUser },
+      } = await supabase.auth.getUser();
+      if (!sbUser) {
+        setUser(null);
+        return;
       }
-      setUser(getDemoUser());
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("nama, role")
+        .eq("id", sbUser.id)
+        .maybeSingle();
+
+      const role =
+        profile?.role === "admin" || profile?.role === "pengajar"
+          ? profile.role
+          : "peserta";
+
+      setUser({
+        nama:
+          profile?.nama ||
+          (sbUser.user_metadata?.full_name as string) ||
+          sbUser.email?.split("@")[0] ||
+          "Peserta",
+        email: sbUser.email || "",
+        role,
+      });
     }
 
     loadUser();
 
-    const sub = supabase?.auth.onAuthStateChange(() => {
+    const sub = supabase.auth.onAuthStateChange(() => {
       loadUser();
     });
 
-    const syncDemo = () => loadUser();
-    window.addEventListener("kfd-auth-change", syncDemo);
-    window.addEventListener("storage", syncDemo);
     return () => {
-      sub?.data.subscription.unsubscribe();
-      window.removeEventListener("kfd-auth-change", syncDemo);
-      window.removeEventListener("storage", syncDemo);
+      sub.data.subscription.unsubscribe();
     };
   }, []);
 
-  // Tutup drawer mobile saat tekan Escape (R-32)
   useEffect(() => {
     if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
@@ -75,89 +79,84 @@ export function Navbar() {
     if (supabase) {
       await supabase.auth.signOut();
     }
-    clearDemoUser();
     setUser(null);
     setOpen(false);
     router.push("/");
   }
 
+  const isStaff = user?.role === "admin" || user?.role === "pengajar";
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
-        <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
-            <GraduationCap className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-[#0B1F3A]">
-              KFD Tax Education
-            </span>
-            <span className="block text-[11px] font-medium text-slate-600">
-              Persiapan UKP BPPK (PMK 55/2026)
-            </span>
-          </div>
+    <header className="sticky top-0 z-50 border-b border-[#0E1F3A]/12 bg-[#FAF9F6]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <Link
+          href="/"
+          className="inline-flex min-h-[44px] items-center"
+          aria-label="Beranda Verita"
+        >
+          <VeritaLogo variant="light" />
         </Link>
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex"
+          className="hidden items-center gap-6 text-sm font-medium text-[#0E1F3A] lg:flex"
         >
           <Link
-            href="/#silabus"
-            className="py-2 transition-colors duration-150 hover:text-[#0B1F3A]"
+            href="/#akademi"
+            className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
-            Silabus
-          </Link>
-          <Link
-            href="/#paket"
-            className="py-2 transition-colors duration-150 hover:text-[#0B1F3A]"
-          >
-            Paket &amp; Harga
-          </Link>
-          <Link
-            href="/tryout/mini-gratis"
-            className="py-2 transition-colors duration-150 hover:text-[#0B1F3A]"
-          >
-            Mini TO Gratis
+            Akademi
           </Link>
           <Link
             href="/materi"
-            className="py-2 transition-colors duration-150 hover:text-[#0B1F3A]"
+            className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
-            Materi
+            Pustaka
+          </Link>
+          <Link
+            href="/tryout/mini-gratis"
+            className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
+          >
+            Mini TO
           </Link>
           <Link
             href="/dashboard"
-            className="py-2 transition-colors duration-150 hover:text-[#0B1F3A]"
+            className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
           >
             Dashboard
           </Link>
-          {user?.role === "admin" && (
+          <Link
+            href="/koreksi"
+            className="py-2 transition-colors duration-150 hover:text-[#2F5D8C]"
+          >
+            Koreksi
+          </Link>
+          {isStaff && (
             <Link
               href="/admin"
-              className="rounded-md bg-emerald-100 px-2.5 py-1.5 text-xs font-bold text-emerald-900 transition-colors duration-150 hover:bg-emerald-200"
+              className="rounded border border-[#2F5D8C] bg-[#EEF1F5] px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A] transition-colors duration-150 hover:bg-[#0E1F3A] hover:text-[#FAF9F6]"
             >
-              Admin Panel
+              Admin
             </Link>
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {user ? (
             <>
               <Link
                 href="/dashboard"
-                className="flex min-h-[40px] items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition-colors duration-150 hover:bg-slate-200"
+                className="flex min-h-[40px] items-center gap-2 rounded border border-[#0E1F3A]/15 bg-[#EEF1F5] px-3 py-1.5 text-xs font-semibold text-[#0E1F3A] transition-colors duration-150 hover:border-[#2F5D8C]"
               >
-                <UserCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <User className="h-4 w-4 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
                 <span>{user.nama}</span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-100 active:scale-[0.98]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#0E1F3A]/20 px-3 py-1.5 text-xs font-semibold text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5] active:scale-[0.98]"
               >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <LogOut className="h-3.5 w-3.5 text-[#2F5D8C]" strokeWidth={1.8} aria-hidden="true" />
                 Keluar
               </button>
             </>
@@ -165,13 +164,13 @@ export function Navbar() {
             <>
               <Link
                 href="/login"
-                className="inline-flex min-h-[40px] items-center rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-100"
+                className="inline-flex min-h-[40px] items-center rounded px-4 py-2 text-sm font-semibold text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5]"
               >
                 Masuk
               </Link>
               <Link
                 href="/tryout/mini-gratis"
-                className="inline-flex min-h-[40px] items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-[#13325C] active:scale-[0.98]"
+                className="inline-flex min-h-[40px] items-center rounded bg-[#0E1F3A] px-4 py-2 text-sm font-semibold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#2F5D8C] active:scale-[0.98]"
               >
                 Coba Mini TO
               </Link>
@@ -185,12 +184,12 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
           aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-100 md:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded border border-[#0E1F3A]/20 bg-[#FAF9F6] px-3 text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5] lg:hidden"
         >
           {open ? (
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-5 w-5 text-[#0E1F3A]" strokeWidth={1.8} aria-hidden="true" />
           ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            <Menu className="h-5 w-5 text-[#0E1F3A]" strokeWidth={1.8} aria-hidden="true" />
           )}
           <span>Menu</span>
         </button>
@@ -200,59 +199,59 @@ export function Navbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Menu navigasi mobile"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-[#0E1F3A]/12 bg-[#FAF9F6] px-5 py-3 lg:hidden"
         >
-          <div className="flex flex-col gap-1 text-sm font-medium text-slate-800">
+          <div className="flex flex-col gap-1 text-sm font-medium text-[#0E1F3A]">
             <Link
-              href="/#silabus"
+              href="/#akademi"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 hover:bg-slate-50"
+              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
             >
-              Silabus Batch 1
-            </Link>
-            <Link
-              href="/#paket"
-              onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 hover:bg-slate-50"
-            >
-              Paket &amp; Harga
-            </Link>
-            <Link
-              href="/tryout/mini-gratis"
-              onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 hover:bg-slate-50"
-            >
-              Mini TO Gratis
+              Verita Akademi
             </Link>
             <Link
               href="/materi"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 hover:bg-slate-50"
+              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
             >
-              Materi &amp; Video
+              Verita Pustaka (Materi)
+            </Link>
+            <Link
+              href="/tryout/mini-gratis"
+              onClick={() => setOpen(false)}
+              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+            >
+              Mini Try Out Gratis
             </Link>
             <Link
               href="/dashboard"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-2 hover:bg-slate-50"
+              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
             >
               Dashboard Peserta
             </Link>
-            {user?.role === "admin" && (
+            <Link
+              href="/koreksi"
+              onClick={() => setOpen(false)}
+              className="flex min-h-[44px] items-center rounded px-2 hover:bg-[#EEF1F5]"
+            >
+              Halaman Koreksi Terbuka
+            </Link>
+            {isStaff && (
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 font-bold text-emerald-800 hover:bg-emerald-50"
+                className="flex min-h-[44px] items-center rounded px-2 font-bold text-[#2F5D8C] hover:bg-[#EEF1F5]"
               >
-                Admin Panel
+                Panel Admin
               </Link>
             )}
-            <div className="mt-2 flex gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-2 flex gap-2 border-t border-[#0E1F3A]/12 pt-3">
               {user ? (
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-slate-300 font-semibold text-slate-800 hover:bg-slate-50"
+                  className="flex min-h-[44px] flex-1 items-center justify-center rounded border border-[#0E1F3A]/25 font-semibold text-[#0E1F3A] hover:bg-[#EEF1F5]"
                 >
                   Keluar ({user.nama})
                 </button>
@@ -261,14 +260,14 @@ export function Navbar() {
                   <Link
                     href="/login"
                     onClick={() => setOpen(false)}
-                    className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-slate-300 font-semibold text-slate-800"
+                    className="flex min-h-[44px] flex-1 items-center justify-center rounded border border-[#0E1F3A]/25 font-semibold text-[#0E1F3A]"
                   >
                     Masuk
                   </Link>
                   <Link
                     href="/tryout/mini-gratis"
                     onClick={() => setOpen(false)}
-                    className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#0B1F3A] font-semibold text-white"
+                    className="flex min-h-[44px] flex-1 items-center justify-center rounded bg-[#0E1F3A] font-semibold text-[#FAF9F6]"
                   >
                     Coba Mini TO
                   </Link>

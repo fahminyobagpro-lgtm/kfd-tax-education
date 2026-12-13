@@ -1,12 +1,16 @@
+export const LAST_CONTENT_UPDATE = "13 Desember 2026";
+
 export interface SyllabusSession {
   sesi: number;
   judul: string;
   subMateri: string;
   tingkat: string;
+  sumberUtama: string;
 }
 
 export interface PackagePlan {
   slug: string;
+  subBrand: string;
   nama: string;
   badge?: string;
   harga: number;
@@ -36,77 +40,124 @@ export interface QuestionItem {
   dasarHukum: string;
 }
 
+export interface EcosystemPillar {
+  nama: string;
+  peran: string;
+  status: "Aktif" | "Segera Hadir";
+  href?: string;
+}
+
+export const VERITA_ECOSYSTEM: EcosystemPillar[] = [
+  {
+    nama: "Verita Akademi",
+    peran: "Kelas persiapan Uji Kompetensi Perpajakan (UKP), latihan bank soal, dan simulasi CAT/CBT terstruktur.",
+    status: "Aktif",
+    href: "/dashboard",
+  },
+  {
+    nama: "Verita Pustaka",
+    peran: "Modul PDF berlisensi, ringkasan regulasi publik, dan rekaman sesi dengan tanggal pembaruan yang jelas.",
+    status: "Aktif",
+    href: "/materi",
+  },
+  {
+    nama: "Verita Media",
+    peran: "Artikel pembahasan regulasi, tanya jawab terkurasi (FAQ), dan ruang diskusi terbuka bagi praktisi.",
+    status: "Segera Hadir",
+  },
+  {
+    nama: "Verita Riset",
+    peran: "Kajian perubahan kebijakan perpajakan, akuntansi, dan ekonomi berbasis data publik.",
+    status: "Segera Hadir",
+  },
+  {
+    nama: "Verita Alat",
+    peran: "Kalkulator penghitungan PPh Pasal 21 (TER), PPh Badan, dan simulasi rekonsiliasi fiskal.",
+    status: "Segera Hadir",
+  },
+];
+
 export const SYLLABUS_BATCH_1: SyllabusSession[] = [
   {
     sesi: 1,
-    judul: "KUP, PPSP & Peradilan Pajak",
+    judul: "KUP, PPSP, dan Peradilan Pajak",
     subMateri:
-      "NPWP/PKP, batas setor/lapor SPT, sanksi bunga/denda (UU HPP), pemeriksaan, SKP, keberatan, banding, PPSP, dan alur Coretax.",
+      "NPWP/PKP, batas setor dan lapor SPT, sanksi administrasi (UU HPP), pemeriksaan, SKP, keberatan, banding, penagihan, dan alur administrasi Coretax.",
     tingkat: "A & B",
+    sumberUtama: "UU KUP s.t.d.t.d. UU HPP · UU PPSP · UU Pengadilan Pajak",
   },
   {
     sesi: 2,
-    judul: "PPh Orang Pribadi & SPT OP",
+    judul: "PPh Orang Pribadi dan SPT PPh OP",
     subMateri:
-      "Subjek & objek PPh, natura/kenikmatan, PTKP, tarif progresif Ps 17, NPPN vs pembukuan, angsuran Ps 25, dan pengisian SPT Tahunan OP.",
+      "Subjek dan objek PPh, natura/kenikmatan, PTKP, tarif progresif Pasal 17, NPPN vs pembukuan, angsuran Pasal 25, serta pengisian SPT Tahunan OP.",
     tingkat: "A & B",
+    sumberUtama: "UU PPh s.t.d.t.d. UU HPP · PMK 66/2023",
   },
   {
     sesi: 3,
-    judul: "PPh Pot/Put 1: PPh Pasal 21/26",
+    judul: "PPh Potong/Pungut 1: PPh Pasal 21/26",
     subMateri:
-      "Pegawai tetap, tidak tetap, bukan pegawai, skema TER (PP 58/2023 & PMK 168/2023), serta penghitungan Masa Pajak Terakhir.",
+      "Pegawai tetap, tidak tetap, bukan pegawai, skema Tarif Efektif Rata-rata (TER), serta penghitungan kembali pada Masa Pajak Terakhir.",
     tingkat: "A & B",
+    sumberUtama: "PP Nomor 58 Tahun 2023 · PMK Nomor 168 Tahun 2023",
   },
   {
     sesi: 4,
-    judul: "PPh Pot/Put 2: Ps 22, 23, 26 & 4(2)",
+    judul: "PPh Potong/Pungut 2: Pasal 22, 23, 26, dan 4(2)",
     subMateri:
-      "Tarif, DPP, saat terutang, pengecualian SKB, objek PPh Final (sewa, konstruksi, UMKM PP 55), dan pemotongan WPLN Pasal 26.",
+      "Tarif, dasar pengenaan pajak, saat terutang, Surat Keterangan Bebas, objek PPh Final (sewa, konstruksi, UMKM PP 55), dan pemotongan WPLN Pasal 26.",
     tingkat: "B",
+    sumberUtama: "UU PPh · PP Nomor 55 Tahun 2022 · PP Nomor 34 Tahun 2017",
   },
   {
     sesi: 5,
-    judul: "PPN, PPnBM & SPT Masa PPN",
+    judul: "PPN, PPnBM, dan SPT Masa PPN",
     subMateri:
-      "BKP/JKP, Faktur Pajak, mekanisme PK-PM, pengkreditan Pajak Masukan, DPP Nilai Lain & Besaran Tertentu, restitusi, dan nota retur.",
+      "BKP/JKP, Faktur Pajak, mekanisme PK-PM, pengkreditan Pajak Masukan, DPP Nilai Lain dan Besaran Tertentu, restitusi, serta nota retur.",
     tingkat: "A & B",
+    sumberUtama: "UU PPN s.t.d.t.d. UU HPP · PMK Nomor 131 Tahun 2024",
   },
   {
     sesi: 6,
-    judul: "PPh Badan & Rekonsiliasi Fiskal",
+    judul: "PPh Badan dan Rekonsiliasi Fiskal",
     subMateri:
-      "Koreksi fiskal positif & negatif, penyusutan/amortisasi, kompensasi kerugian, fasilitas Pasal 31E, kredit pajak Ps 24, dan SPT Badan.",
+      "Koreksi fiskal positif dan negatif, penyusutan serta amortisasi, kompensasi kerugian, fasilitas Pasal 31E, kredit pajak Pasal 24, dan SPT Tahunan Badan.",
     tingkat: "B",
+    sumberUtama: "Pasal 6, 9, 17, 24, 31E UU PPh · PMK Nomor 72 Tahun 2023",
   },
   {
     sesi: 7,
-    judul: "Akuntansi Pajak, PBB-P5L & Bea Meterai",
+    judul: "Akuntansi Perpajakan, PBB-P5L, dan Bea Meterai",
     subMateri:
-      "Jurnal potong-pungut & PPN, jurnal akhir tahun PPh Badan, pajak tangguhan dasar, objek/hitungan PBB-P5L, serta Bea Meterai.",
+      "Jurnal potong-pungut dan PPN, jurnal akhir tahun PPh Badan, pajak tangguhan dasar, objek/penghitungan PBB-P5L, serta ketentuan Bea Meterai.",
     tingkat: "A & B",
+    sumberUtama: "PSAK 212 · UU PBB · UU Nomor 10 Tahun 2020",
   },
   {
     sesi: 8,
-    judul: "Bedah Full TO CBT & Strategi Lulus",
+    judul: "Bedah Full Try Out CBT dan Manajemen Waktu",
     subMateri:
-      "Evaluasi hasil Full TO #1 & #2, bedah 20 soal jebakan tersulit, manajemen waktu 1,8 menit/soal, dan strategi aman tembus skor ≥ 60.",
+      "Evaluasi hasil Full TO #1 dan #2, pembahasan 20 butir soal tersulit, pengelolaan tempo 1,8 menit per soal, dan pemetaan target passing grade 60.",
     tingkat: "A & B",
+    sumberUtama: "PMK Nomor 55 Tahun 2026 tentang Uji Kompetensi Perpajakan",
   },
 ];
 
 export const PACKAGES: PackagePlan[] = [
   {
     slug: "gratis",
+    subBrand: "Verita Akademi",
     nama: "Akun Gratis",
     harga: 0,
     hargaLabel: "Rp0",
     durasi: "Selamanya",
-    deskripsi: "Coba dulu sistem CBT kami dan ukur kesiapan awal Anda menghadapi UKP.",
+    deskripsi:
+      "Uji sistem CAT Verita dan petakan penguasaan materi Anda sebelum mendaftar kelas.",
     fitur: [
       "Akses 1x Mini Try Out CBT (format CAT)",
-      "Skor otomatis & analisis kelemahan per topik",
-      "Akses webinar gratis bulanan",
+      "Skor otomatis dan peta penguasaan per topik",
+      "Akses sesi pengenalan bulanan",
       "Ringkasan silabus UKP PMK 55/2026",
     ],
     ctaText: "Coba Mini TO Gratis",
@@ -114,43 +165,47 @@ export const PACKAGES: PackagePlan[] = [
   },
   {
     slug: "bank-soal-to",
-    nama: "Bank Soal + Try Out",
-    badge: "Belajar Mandiri",
+    subBrand: "Verita Akademi · Latihan Mandiri",
+    nama: "Bank Soal + Try Out CBT",
+    badge: "Mandiri",
     harga: 199000,
     hargaLabel: "Rp199.000",
     durasi: "Akses 3 Bulan",
-    deskripsi: "Cocok bagi staf pajak yang sudah paham teori dan fokus latihan soal CBT.",
+    deskripsi:
+      "Untuk praktisi dan staf pajak yang sudah menguasai dasar teori dan ingin melatih ketepatan serta kecepatan CAT.",
     fitur: [
-      "Target 350 soal UKP Tingkat B per topik (bertahap)",
-      "2x Full Try Out CBT (100 soal / 180 menit)",
-      "Pembahasan lengkap dan dasar hukum UU/PMK",
-      "Ranking anonim dan riwayat perkembangan skor",
+      "Target 350 soal UKP Tingkat B per topik (diperbarui bertahap)",
+      "2x Full Try Out CBT (100 soal, durasi 180 menit)",
+      "Pembahasan detail beserta dasar hukum UU/PP/PMK",
+      "Ranking anonim angkatan dan riwayat skor",
     ],
     ctaText: "Pilih Paket Mandiri",
     ctaHref: "/paket?pilih=bank-soal-to",
   },
   {
     slug: "kelas-intensif",
+    subBrand: "Verita Akademi · Pendampingan",
     nama: "Kelas Intensif Batch 1",
-    badge: "Paling Diminati",
+    badge: "Lengkap",
     harga: 750000,
     hargaLabel: "Rp750.000",
     durasi: "4 Minggu + Akses 4 Bulan",
-    deskripsi: "Bimbingan lengkap live + asinkron sampai siap menembus passing grade 60.",
+    deskripsi:
+      "Standar yang menuntut, pendampingan yang menuntun. Kombinasi 8 sesi live dan modul Verita Pustaka.",
     fitur: [
-      "Semua fasilitas Paket Bank Soal + Try Out",
-      "8 Sesi Live Class via Zoom (2 jam/sesi)",
-      "Video rekaman kelas & modul PDF per sesi",
-      "Grup WhatsApp diskusi langsung bersama pengajar",
-      "Invoice resmi & sertifikat keikutsertaan",
+      "Seluruh fasilitas paket Bank Soal + Try Out CBT",
+      "8 sesi kelas daring interaktif (2 jam/sesi di luar jam kerja)",
+      "Akses rekaman video dan modul PDF Verita Pustaka",
+      "Grup pendampingan diskusi bersama tim pengajar",
+      "Invoice resmi perusahaan dan sertifikat keikutsertaan",
     ],
-    ctaText: "Daftar Batch 1",
+    ctaText: "Daftar Kelas Intensif",
     ctaHref: "/paket?pilih=kelas-intensif",
     highlight: true,
   },
 ];
 
-// 10 Soal Contoh Mini TO UKP Tingkat B (100% dari regulasi perpajakan publik)
+// 10 Soal Contoh Mini TO UKP Tingkat B (100% bersumber dari regulasi perpajakan publik)
 export const MINI_TO_QUESTIONS: QuestionItem[] = [
   {
     id: "q1",
@@ -158,7 +213,7 @@ export const MINI_TO_QUESTIONS: QuestionItem[] = [
     topik: "KUP & Peradilan Pajak",
     kesulitan: "Mudah",
     pertanyaan:
-      "PT Nusantara Jaya (Wajib Pajak Badan dengan tahun buku Januari–Desember) menyampaikan SPT Tahunan PPh Tahun Pajak 2025 pada tanggal 18 Mei 2026 tanpa mengajukan pemberitahuan perpanjangan jangka waktu penyampaian SPT. Berapakah sanksi administrasi berupa denda atas keterlambatan tersebut?",
+      "PT Nusantara Jaya (Wajib Pajak Badan dengan tahun buku Januari sampai Desember) menyampaikan SPT Tahunan PPh Tahun Pajak 2025 pada tanggal 18 Mei 2026 tanpa mengajukan pemberitahuan perpanjangan jangka waktu penyampaian SPT. Berapakah sanksi administrasi berupa denda atas keterlambatan tersebut?",
     opsi: {
       A: "Rp100.000",
       B: "Rp500.000",
@@ -215,13 +270,13 @@ export const MINI_TO_QUESTIONS: QuestionItem[] = [
       "Pada Masa Pajak Desember (Masa Pajak Terakhir), bagaimana mekanisme penghitungan PPh Pasal 21 bagi pegawai tetap yang bekerja sepanjang tahun?",
     opsi: {
       A: "Tetap dikalikan dengan Tarif Efektif Bulanan (TER) saja",
-      B: "PPh Pasal 21 terutang setahun (tarif Pasal 17 UU PPh) dikurangi total PPh Pasal 21 yang telah dipotong pada Masa Januari–November",
+      B: "PPh Pasal 21 terutang setahun (tarif Pasal 17 UU PPh) dikurangi total PPh Pasal 21 yang telah dipotong pada Masa Januari sampai November",
       C: "Dikenakan tarif flat 5% dari penghasilan bruto bulan Desember",
       D: "Tidak dilakukan penghitungan ulang apabila penghasilan setiap bulan sama",
     },
     kunci: "B",
     pembahasan:
-      "Pada Masa Pajak Terakhir, pemotong menghitung kembali PPh Pasal 21 setahun menggunakan tarif Pasal 17 ayat (1) huruf a UU PPh atas Penghasilan Kena Pajak setahun, lalu menguranginya dengan PPh Pasal 21 yang sudah dipotong di masa-masa sebelumnya (Januari–November).",
+      "Pada Masa Pajak Terakhir, pemotong menghitung kembali PPh Pasal 21 setahun menggunakan tarif Pasal 17 ayat (1) huruf a UU PPh atas Penghasilan Kena Pajak setahun, lalu menguranginya dengan PPh Pasal 21 yang sudah dipotong di masa-masa sebelumnya (Januari sampai November).",
     dasarHukum: "PMK Nomor 168 Tahun 2023",
   },
   {
@@ -335,10 +390,10 @@ export const MINI_TO_QUESTIONS: QuestionItem[] = [
 ];
 
 export const ANON_LEADERBOARD = [
-  { code: "Peserta #K82M", skor: 90, durasiMenit: 11 },
-  { code: "Peserta #B41P", skor: 80, durasiMenit: 13 },
-  { code: "Peserta #R19X", skor: 80, durasiMenit: 14 },
-  { code: "Peserta #D55Q", skor: 70, durasiMenit: 12 },
-  { code: "Peserta #M07V", skor: 60, durasiMenit: 15 },
-  { code: "Peserta #T63N", skor: 50, durasiMenit: 14 },
+  { code: "Peserta #V82M", skor: 90, durasiMenit: 11 },
+  { code: "Peserta #V41P", skor: 80, durasiMenit: 13 },
+  { code: "Peserta #V19X", skor: 80, durasiMenit: 14 },
+  { code: "Peserta #V55Q", skor: 70, durasiMenit: 12 },
+  { code: "Peserta #V07V", skor: 60, durasiMenit: 15 },
+  { code: "Peserta #V63N", skor: 50, durasiMenit: 14 },
 ];

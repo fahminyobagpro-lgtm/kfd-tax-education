@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { GraduationCap, Mail, Lock, User } from "lucide-react";
+import { Mail, Lock, User } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
+import { VeritaLogo } from "@/components/VeritaLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -64,27 +65,25 @@ export default function LoginPage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-10"
+      className="min-h-screen bg-[#FAF9F6] flex flex-col items-center justify-center px-5 py-10"
     >
-      <Link href="/" className="mb-6 flex min-h-[44px] items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-white">
-          <GraduationCap className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <span className="text-xl font-bold text-[#0B1F3A]">KFD Tax Education</span>
+      <Link href="/" className="mb-7 inline-flex min-h-[44px] items-center">
+        <VeritaLogo variant="light" />
       </Link>
 
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-        <h1 className="text-xl font-bold text-[#0B1F3A]">
-          {mode === "login" ? "Masuk ke Akun Anda" : "Buat Akun Peserta"}
+      <div className="w-full max-w-md rounded border border-[#0E1F3A]/15 bg-[#FAF9F6] p-6 shadow-sm sm:p-8">
+        <span className="verita-gold-rule" aria-hidden="true" />
+        <h1 className="mt-3 font-serif text-2xl font-bold text-[#0E1F3A]">
+          {mode === "login" ? "Masuk ke Akun Verita" : "Buat Akun Peserta Verita"}
         </h1>
-        <p className="mt-1 text-xs text-slate-600">
-          Akses Mini Try Out CBT, jadwal kelas live, dan riwayat nilai Anda.
+        <p className="mt-1 text-xs text-[#4A5568]">
+          Akses Verita Akademi, modul Verita Pustaka, dan riwayat Try Out CBT Anda.
         </p>
 
         <div
           role="tablist"
           aria-label="Pilih masuk atau daftar"
-          className="mt-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-sm font-semibold"
+          className="mt-5 grid grid-cols-2 rounded bg-[#EEF1F5] p-1 text-sm font-semibold"
         >
           <button
             type="button"
@@ -94,10 +93,10 @@ export default function LoginPage() {
               setMode("login");
               setStatusMsg(null);
             }}
-            className={`min-h-[44px] rounded-lg transition-colors duration-150 ${
+            className={`min-h-[44px] rounded transition-colors duration-150 ${
               mode === "login"
-                ? "bg-white text-[#0B1F3A] shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                : "text-[#4A5568] hover:text-[#0E1F3A]"
             }`}
           >
             Masuk
@@ -110,10 +109,10 @@ export default function LoginPage() {
               setMode("register");
               setStatusMsg(null);
             }}
-            className={`min-h-[44px] rounded-lg transition-colors duration-150 ${
+            className={`min-h-[44px] rounded transition-colors duration-150 ${
               mode === "register"
-                ? "bg-white text-[#0B1F3A] shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0E1F3A] text-[#FAF9F6]"
+                : "text-[#4A5568] hover:text-[#0E1F3A]"
             }`}
           >
             Daftar Akun
@@ -125,13 +124,14 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-nama"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
               >
                 Nama Lengkap
               </label>
               <div className="relative mt-1.5">
                 <User
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2F5D8C]"
+                  strokeWidth={1.8}
                   aria-hidden="true"
                 />
                 <input
@@ -141,7 +141,7 @@ export default function LoginPage() {
                   value={nama}
                   onChange={(e) => setNama(e.target.value)}
                   placeholder="Nama lengkap Anda"
-                  className="min-h-[44px] w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm text-slate-900 focus:border-[#0B1F3A]"
+                  className="min-h-[44px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] py-2.5 pl-10 pr-3 text-sm text-[#0E1F3A] placeholder:text-[#4A5568]/70 focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
                 />
               </div>
             </div>
@@ -150,13 +150,14 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="login-email"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
             >
               Email
             </label>
             <div className="relative mt-1.5">
               <Mail
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2F5D8C]"
+                strokeWidth={1.8}
                 aria-hidden="true"
               />
               <input
@@ -165,8 +166,8 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="email@perusahaan.com"
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm text-slate-900 focus:border-[#0B1F3A]"
+                placeholder="nama@perusahaan.com"
+                className="min-h-[44px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] py-2.5 pl-10 pr-3 text-sm text-[#0E1F3A] placeholder:text-[#4A5568]/70 focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
               />
             </div>
           </div>
@@ -174,13 +175,14 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="login-password"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-bold uppercase tracking-[0.08em] text-[#0E1F3A]"
             >
               Password
             </label>
             <div className="relative mt-1.5">
               <Lock
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2F5D8C]"
+                strokeWidth={1.8}
                 aria-hidden="true"
               />
               <input
@@ -191,7 +193,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm text-slate-900 focus:border-[#0B1F3A]"
+                className="min-h-[44px] w-full rounded border border-[#0E1F3A]/20 bg-[#EEF1F5] py-2.5 pl-10 pr-3 text-sm text-[#0E1F3A] placeholder:text-[#4A5568]/70 focus:border-[#2F5D8C] focus:bg-[#FAF9F6]"
               />
             </div>
           </div>
@@ -199,26 +201,26 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[44px] w-full rounded-xl bg-[#0B1F3A] py-2.5 text-sm font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#13325C] active:scale-[0.98] disabled:opacity-60"
+            className="min-h-[48px] w-full rounded bg-[#0E1F3A] py-2.5 text-sm font-bold text-[#FAF9F6] transition-[transform,background-color] duration-150 hover:bg-[#2F5D8C] active:scale-[0.98] disabled:opacity-60"
           >
             {loading
               ? "Memproses..."
               : mode === "login"
                 ? "Masuk dengan Email"
-                : "Buat Akun Gratis"}
+                : "Buat Akun Peserta"}
           </button>
         </form>
 
-        <div className="my-5 flex items-center gap-3 text-xs font-medium text-slate-600">
-          <div className="h-px flex-1 bg-slate-200" />
+        <div className="my-5 flex items-center gap-3 text-xs font-medium text-[#4A5568]">
+          <div className="h-px flex-1 bg-[#0E1F3A]/15" />
           <span>atau</span>
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-[#0E1F3A]/15" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50 active:scale-[0.98]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded border border-[#0E1F3A]/25 bg-[#FAF9F6] py-2.5 text-sm font-semibold text-[#0E1F3A] transition-colors duration-150 hover:bg-[#EEF1F5] active:scale-[0.98]"
         >
           Lanjutkan dengan Google
         </button>
@@ -226,12 +228,19 @@ export default function LoginPage() {
         {statusMsg && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-900"
+            className="mt-4 rounded border-l-4 border-[#C9A227] bg-[#EEF1F5] p-3 text-xs font-semibold text-[#0E1F3A]"
           >
             {statusMsg}
           </div>
         )}
       </div>
+
+      <p className="mt-6 text-xs text-[#4A5568]">
+        Butuh bantuan? Hubungi{" "}
+        <a href="mailto:halo@verita.id" className="font-semibold text-[#2F5D8C] underline">
+          halo@verita.id
+        </a>
+      </p>
     </main>
   );
 }

@@ -1,24 +1,33 @@
-# Design System — KFD Tax Education
+# Verita — Design System (Brand Guidelines v2.0)
 
-## 1. Identitas & Arah Visual
-- **Karakter:** Institusi edukasi perpajakan profesional yang tenang, terstruktur, dan tepercaya (untuk staf pajak swasta, akuntan, dan calon peserta UKP BPPK).
-- **Dials:** `ENERGY: 2 (Balanced)` | `RHYTHM: 2 (Varied)` | `MOTION: 1 (Subtle, purposeful micro-interactions only)`.
-- **Mode:** Light-first (keterbacaan tinggi untuk bacaan soal panjang dan regulasi).
+## 1. Identitas
+- **Nama:** Verita (`verita.id`, `halo@verita.id`)
+- **Tagline utama:** "Mengejar yang benar, setiap hari."
+- **Slogan kelas:** "Berat di latihan, ringan di ujian."
+- **Slogan pendampingan:** "Standar yang menuntut. Pendampingan yang menuntun."
+- **Tiga pilar:** Presisi, Pendampingan, Keterbukaan.
+- **Nada tulisan:** Tegas, presisi, ramah, tidak menggurui, tanpa klaim hiperbolis.
 
-## 2. Palet Warna (Terverifikasi WCAG AA)
-- **Primary Ink / Surface Gelap:** `#0B1F3A` (Deep Navy)
-- **Accent Utama (di latar gelap):** `#10B981` (`emerald-500`) dengan teks `#0B1F3A` (rasio **6,51:1 PASS AA**)
-- **Accent Utama (tombol di latar terang):** `#047857` (`emerald-700`) dengan teks `#FFFFFF` (rasio **5,48:1 PASS AA**)
-- **Status Ragu-Ragu / Peringatan:** `#F59E0B` (`amber-500`) / `#FEF3C7` dengan teks `#78350F` (rasio **8,75:1 PASS AA**)
-- **Neutral Base:** `#F8FAFC` (`slate-50`), `#FFFFFF`, border `#E2E8F0` (`slate-200`), teks utama `#0F172A`, teks sekunder `#475569` (`slate-600`, rasio **7,58:1 PASS AA**)
+## 2. Palet Warna Murni Verita (60% Netral · 30% Navy/Biru Baja · 10% Emas)
+| Token | Nama | Hex | Penggunaan |
+|---|---|---|---|
+| `--verita-navy` | Navy Verita | `#0E1F3A` | Utama, teks isi di Kertas/Kabut, hero/cover/footer, tombol primer |
+| `--verita-gold` | Emas Mutu | `#C9A227` | Aksen (garis ledger, pembuka judul, kotak skor, atau teks **hanya** di atas Navy; maks. 1 sorotan per bagian) |
+| `--verita-steel` | Biru Baja | `#2F5D8C` | Sekunder, tautan, tombol sekunder, ikon `1.8px`, nomor soal, status terjawab |
+| `--verita-paper` | Kertas | `#FAF9F6` | Latar utama & area bacaan |
+| `--verita-mist` | Kabut | `#EEF1F5` | Latar lembut kartu, panel, input |
+| `--verita-charcoal` | Abu Arang | `#4A5568` | Teks sekunder & metadata |
+
+**Larangan mutlak:** Tidak ada warna di luar 6 token di atas, tidak ada gradasi pada logo, dan **tidak pernah** menempatkan teks Emas Mutu (`#C9A227`) di atas latar terang (`#FAF9F6` / `#EEF1F5`).
 
 ## 3. Tipografi
-- **Sans (UI & Bacaan):** `Plus Jakarta Sans` (`--font-jakarta`) — geometris bersih, nyaman untuk paragraf soal perpajakan berbahasa Indonesia.
-- **Mono (Timer, Kode Soal, Skor):** `IBM Plex Mono` (`--font-mono-code`) — angka tabular yang tegas untuk countdown CBT dan nomor soal.
+- **Judul & Subjudul:** `Source Serif 4` (`700` Bold judul, `600` SemiBold subjudul; fallback `Georgia`). Judul maksimal 2 baris.
+- **Isi & UI:** `Inter` (`400` Regular paragraf `±70ch`, `600` SemiBold penekanan, `700` Bold uppercase berjarak untuk label).
+- **Wordmark VERITA:** `Inter` Bold, uppercase, tracking `+0.16em`.
+- **Angka & Tabel:** `tabular-nums`.
 
-## 4. Aksesibilitas & Responsivitas
-- Minimum tap target mobile: `44×44px` (`min-h-[44px]`).
-- Semua kontrol interaktif aktif memakai `cursor: pointer`; disabled memakai `cursor: not-allowed`.
-- Focus indicator jelas (`:focus-visible` outline 2px `#0B1F3A`).
-- Menghormati `prefers-reduced-motion: reduce`.
-- Tanpa em dash (`—`) pada teks antarmuka; data/angka selalu nyata atau diberi label jujur.
+## 4. Elemen Grafis
+- **Logo Verita:** Huruf V tegas dengan lengan kanan lebih panjang + garis Emas Mutu di bawahnya.
+- **Pola Garis Buku Besar:** Garis horizontal tipis dengan penanda emas pendek untuk hero/cover, footer, dan pembatas bagian.
+- **Garis Emas Pembuka Judul:** Garis horizontal tipis `#C9A227` di atas judul bagian.
+- **Ikon:** Stroke `1.8px`, ujung tegas, warna Biru Baja atau Navy.

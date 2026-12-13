@@ -1,5 +1,5 @@
 -- =============================================================================
--- KFD Tax Education — Skema Database Supabase (PostgreSQL + RLS)
+-- Verita (verita.id) — Skema Database Supabase (PostgreSQL + RLS)
 -- Jalankan di Supabase Dashboard > SQL Editor
 -- =============================================================================
 
