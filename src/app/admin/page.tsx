@@ -151,7 +151,7 @@ export default function AdminPage() {
             "id, kode_soal, tingkat, kesulitan, pertanyaan, kunci, dasar_hukum, is_free, topics(kode, nama)"
           )
           .order("created_at", { ascending: false })
-          .limit(100),
+          .limit(5000),
         supabase
           .from("tryouts")
           .select(
